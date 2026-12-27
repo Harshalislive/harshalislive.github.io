@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>html { background-color: #0f172a; color-scheme: dark; }</style>
+    <title>Creative Endeavors - Harshal Chavan</title>
+    <link rel="canonical" href="https://harshalislive.github.io/creative.html">
+    <!-- Preview card shown when the link is shared -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harshalislive.github.io/creative.html">
+    <meta property="og:title" content="Creative Endeavors | Harshal Chavan">
+    <meta property="og:description" content="Podcasts, films and science communication by Harshal Chavan.">
+    <meta property="og:image" content="https://harshalislive.github.io/assets/share-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="matrix-transition.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.65;
+            background-color: #0f172a; /* Updated background color to match theme */
+            color: #cbd5e1;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        h1, h2, h3, h4, .brand { font-family: 'Space Grotesk', 'Segoe UI', sans-serif; letter-spacing: -0.01em; }
+        h1, h2, h3, h4, p.text-center { text-wrap: balance; }
+        #dynamic-bg-canvas {
+            opacity: 0.55; /* keep the moving network quiet behind text */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #f472b6, #818cf8, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%; /* Increased size for smoother effect */
+            animation: text-gradient-wave 8s ease-in-out infinite; /* New animation */
+        }
+
+        @keyframes text-gradient-wave { /* Renamed keyframes */
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            padding-bottom: 50px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .timeline-item.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #334155;
+        }
+        
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #1e293b;
+            border: 3px solid #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+        }
+        
+        .timeline-item:hover .timeline-icon {
+            transform: scale(1.2);
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px 5px rgba(56, 189, 248, 0.4);
+        }
+        
+        .timeline-icon svg {
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-icon svg {
+            color: #38bdf8;
+            transform: rotate(10deg);
+        }
+
+        .glass-card {
+            background: rgba(23, 32, 51, 0.94); /* nearly solid, so text stays easy to read */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover .glass-card {
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+        }
+        
+        /* ===== Video Tiles ===== */
+        .video-tile {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 0.9rem;
+            background: #172033;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .video-tile:hover, .video-tile:focus-visible { transform: translateY(-6px); border-color: #38bdf8; box-shadow: 0 16px 34px -16px rgba(56, 189, 248, 0.55); }
+        .video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1e293b; }
+        .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .video-tile:hover .video-thumb img { transform: scale(1.05); }
+        .video-play {
+            position: absolute; right: 0.75rem; bottom: 0.75rem;
+            width: 46px; height: 46px;
+            display: grid; place-items: center;
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .video-play svg { width: 22px; height: 22px; }
+        .video-tile:hover .video-play { background: #ec4899; transform: scale(1.1); }
+        .video-text { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.25rem 1.25rem; }
+        .video-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.3; color: #fff; }
+        .video-about { color: #cbd5e1; line-height: 1.5; }
+        .video-where { color: #7dd3fc; font-size: 0.925rem; }
+
+        /* ===== Toolkit Dock ===== */
+        .dock {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.75rem 1.5rem;
+            padding: 2rem 1.5rem 1.75rem;
+            border-radius: 1.75rem;
+            background: rgba(23, 32, 51, 0.94);
+            border: 1px solid #334155;
+        }
+        .tool { width: 9.500rem; text-align: center; }
+        .tool-icon {
+            position: relative;
+            display: block;
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 1rem;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+        .tool-icon img, .tool-icon svg { display: block; width: 100%; height: 100%; }
+        .tool-icon::after { /* light sweep */
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+            transform: translateX(-120%);
+        }
+        .tool:hover .tool-icon { transform: translateY(-12px) scale(1.16); box-shadow: 0 22px 34px -12px var(--glow), 0 0 26px -4px var(--glow); }
+        .tool:hover .tool-icon::after { transform: translateX(120%); transition: transform 0.7s ease; }
+        .tool:has(+ .tool:hover) .tool-icon, .tool:hover + .tool .tool-icon { transform: translateY(-4px) scale(1.05); }
+        @media (max-width: 639px) {
+            .dock { gap: 1.5rem 1rem; padding: 1.75rem 1rem; }
+            .tool { width: 7.500rem; }
+            .tool-icon { width: 76px; height: 76px; border-radius: 18px; }
+        }
+        .tool h3 { font-size: 1.1rem; font-weight: 700; color: #fff; }
+        .tool p { color: #cbd5e1; line-height: 1.4; }
+
+        /* ===== Scroll Reveal ===== */
+        html.js .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--reveal-delay, 0s);
+        }
+        html.js .reveal.revealed { opacity: 1; transform: none; }
+
+        /* ===== Section Heading Underline ===== */
+        .section-heading { position: relative; padding-bottom: 14px; }
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 90px;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(to right, #f472b6, #818cf8, #38bdf8);
+            box-shadow: 0 0 12px rgba(129, 140, 248, 0.5);
+            transform: translateX(-50%) scaleX(0);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+        }
+        .section-heading.revealed::after { transform: translateX(-50%) scaleX(1); }
+
+        /* ===== Role Cards ===== */
+        .role-card { position: relative; overflow: hidden; }
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent), transparent);
+        }
+        .role-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px -18px var(--accent);
+        }
+        .role-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(148, 163, 184, 0.12);
+            background: color-mix(in srgb, var(--accent) 16%, transparent);
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+        .role-card:hover .role-icon { transform: scale(1.1) rotate(-6deg); }
+        .role-badge {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid;
+            border-radius: 9999px;
+            padding: 0.2rem 0.7rem;
+        }
+        .role-chip {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.12);
+            color: #cbd5e1;
+        }
+
+        /* ===== Story Cards ===== */
+        .story-card { border-left: 3px solid #818cf8; }
+        .story-card:hover {
+            border-left-color: #f472b6;
+            transform: translateY(-6px);
+            box-shadow: 0 14px 34px -16px rgba(129, 140, 248, 0.6);
+        }
+        .story-excerpt { font-style: italic; color: #cbd5e1; line-height: 1.7; }
+
+        /* ===== Quote Box ===== */
+        .quote-mark {
+            position: absolute;
+            top: 0.75rem;
+            left: 1.5rem;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 5rem;
+            line-height: 1;
+            color: rgba(56, 189, 248, 0.3);
+            pointer-events: none;
+        }
+        #quote-text { transition: opacity 0.45s ease; }
+        #quote-text.fading { opacity: 0; }
+        .quote-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: #475569;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quote-dot:hover { background: #64748b; }
+        .quote-dot.active {
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+            transform: scale(1.3);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.js .reveal { opacity: 1; transform: none; transition: none; }
+            .section-heading::after { transition-duration: 0s; }
+            .tool-icon, .tool-icon::after, .video-tile, .video-thumb img { transition: none !important; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <canvas id="dynamic-bg-canvas"></canvas>
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-sm border-b border-slate-700/50">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="index.html" class="matrix-link text-xl font-bold text-white hover:text-sky-400 transition-colors">← Back to Main</a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#roles" class="text-slate-300 hover:text-sky-400 transition-colors">Roles</a>
+                    <a href="#films" class="text-slate-300 hover:text-sky-400 transition-colors">Films</a>
+                    <a href="#quotes" class="text-slate-300 hover:text-sky-400 transition-colors">Quotes</a>
+                    <a href="#toolkit" class="text-slate-300 hover:text-sky-400 transition-colors">Toolkit</a>
+                    <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" class="text-slate-300 hover:text-sky-400 transition-colors">CV</a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Header -->
+        <header class="text-center mb-16 md:mb-24 pt-20">
+            <h1 class="reveal text-4xl md:text-6xl font-bold gradient-text mb-4">Creative Endeavors</h1>
+            <p class="reveal text-lg md:text-xl text-slate-300" style="--reveal-delay: 0.15s">Where Science Meets Storytelling</p>
+        </header>
+
+        <!-- Creative Roles -->
+        <section id="roles" class="my-16 md:my-24 max-w-6xl mx-auto scroll-mt-24">
+            <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-4">Creative Leadership</h2>
+            <p class="reveal text-center text-slate-300 mb-12">The hats I wear across campus &mdash; communities, brands and campaigns</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger>
+                <div class="role-card reveal glass-card rounded-xl p-6" style="--accent: #f472b6">
+                    <div class="role-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </div>
+                    <span class="role-badge">Founder</span>
+                    <h3 class="text-xl font-bold text-white mt-3 mb-1">Content Creation Club</h3>
+                    <p class="text-sm text-slate-400 mb-3">IISER Thiruvananthapuram</p>
+                    <p class="text-slate-200 leading-relaxed">Founded and lead a student community producing podcasts, campus documentaries, lab tours and research outreach &mdash; building a culture of science communication on campus.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="role-chip">Podcasts</span>
+                        <span class="role-chip">Documentaries</span>
+                        <span class="role-chip">SciComm</span>
+                    </div>
+                </div>
+                <div class="role-card reveal glass-card rounded-xl p-6" style="--accent: #38bdf8">
+                    <div class="role-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
+                    </div>
+                    <span class="role-badge">Content Head &amp; Outreach</span>
+                    <h3 class="text-xl font-bold text-white mt-3 mb-1">iGEM IISER TVM</h3>
+                    <p class="text-sm text-slate-400 mb-3">Synthetic Biology Team</p>
+                    <p class="text-slate-200 leading-relaxed">Leading science communication for Team Sanjeevani, which engineers a moss to clean up heavy metals. I scripted and produced the Ground Zero video series and work on social media and outreach.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="role-chip">Outreach</span>
+                        <span class="role-chip">Campaigns</span>
+                        <span class="role-chip">SynBio</span>
+                    </div>
+                </div>
+                <div class="role-card reveal glass-card rounded-xl p-6" style="--accent: #818cf8">
+                    <div class="role-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                    </div>
+                    <span class="role-badge">Branding &amp; Marketing Lead</span>
+                    <h3 class="text-xl font-bold text-white mt-3 mb-1">IEDC IISER TVM</h3>
+                    <p class="text-sm text-slate-400 mb-3">Innovation &amp; Entrepreneurship Development Centre</p>
+                    <p class="text-slate-200 leading-relaxed">Leading brand identity and marketing for the campus entrepreneurship cell &mdash; designing campaigns, posters and promotions for events and startup initiatives.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="role-chip">Branding</span>
+                        <span class="role-chip">Marketing</span>
+                        <span class="role-chip">Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Short Films & Video Work -->
+        <section id="films" class="my-16 md:my-24 max-w-6xl mx-auto scroll-mt-24">
+            <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-4">Short Films &amp; Video Work</h2>
+            <p class="reveal text-center text-slate-300 mb-12">From explainers to campus stories &mdash; work from behind the camera and the edit timeline</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger>
+                <a href="https://www.youtube.com/watch?v=0fiNxU2aNho" target="_blank" rel="noopener" class="video-tile reveal">
+                    <span class="video-thumb"><img src="https://i.ytimg.com/vi/0fiNxU2aNho/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></span>
+                    <span class="video-text">
+                        <span class="video-title">Will AI take over mathematics?</span>
+                        <span class="video-about">A mathematician reacts, with Dr. Sheetal Dharmatti</span>
+                        <span class="video-where">The Science Scoop &middot; 21 min</span>
+                    </span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=7-rJYSHchGQ" target="_blank" rel="noopener" class="video-tile reveal">
+                    <span class="video-thumb"><img src="https://i.ytimg.com/vi/7-rJYSHchGQ/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></span>
+                    <span class="video-text">
+                        <span class="video-title">What It Takes to Be a Scientist</span>
+                        <span class="video-about">Prof. Joy Mitra on science and communicating it</span>
+                        <span class="video-where">The Science Scoop &middot; 41 min</span>
+                    </span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=JrfkyfBsigg" target="_blank" rel="noopener" class="video-tile reveal">
+                    <span class="video-thumb"><img src="https://i.ytimg.com/vi/JrfkyfBsigg/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></span>
+                    <span class="video-text">
+                        <span class="video-title">IISER TVM Campus Tour</span>
+                        <span class="video-about">A film around our campus, with 290,000+ views</span>
+                        <span class="video-where">IISER TVM Campus Tour &middot; 14 min</span>
+                    </span>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Quotes -->
+        <section id="quotes" class="my-16 md:my-24 max-w-3xl mx-auto scroll-mt-24">
+            <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-12">Lines I Write &amp; Live By</h2>
+            <div class="quote-box reveal glass-card rounded-2xl p-8 md:p-12 text-center relative">
+                <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+                <p id="quote-text" class="text-xl md:text-2xl text-slate-200 font-medium leading-relaxed min-h-[6rem] flex items-center justify-center">Either be the best or different from the rest &mdash; the choice is yours.</p>
+                <p class="text-sky-400 mt-4 font-medium">&mdash; Harshal Chavan</p>
+                <div id="quote-dots" class="flex justify-center gap-2.5 mt-6"></div>
+            </div>
+        </section>
+
+        <!-- Creative Milestones -->
+        <section class="my-16 md:my-24">
+            <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-12">The Journey So Far</h2>
+        <div class="relative max-w-5xl mx-auto">
+            <div class="timeline-item">
+                <div class="timeline-line"></div>
+                <div class="timeline-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <h2 class="text-2xl font-bold text-white mb-3">Video Editing Journey</h2>
+                    <p class="text-slate-300 mb-4">
+                        From educational content to creative storytelling, I've explored various aspects of video production. Each project is an opportunity to blend technical precision with artistic expression, and content I've produced and coordinated has reached 395,000+ lifetime YouTube views and 9,800+ hours of watch time.
+                    </p>
+                    <div class="text-sky-400 font-medium">Milestone: 395,000+ Views</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-line"></div>
+                <div class="timeline-icon">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3h2m-4 17V5m-4 7h2" /></svg>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <h2 class="text-2xl font-bold text-white mb-3">The Science Scoop</h2>
+                    <p class="text-slate-300 mb-4">
+                        A podcast channel that makes research easier to understand, through conversations with scientists about their work, what it takes to do science, and what AI means for their field.
+                    </p>
+                    <div class="text-indigo-400 font-medium">Conversations with IISER TVM faculty</div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-line"></div>
+                <div class="timeline-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" /></svg>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <h2 class="text-2xl font-bold text-white mb-3">Data Visualization</h2>
+                    <p class="text-slate-300 mb-4">
+                        Transforming complex chemical data into intuitive visual representations. My work in making the invisible visible through creative visualization was featured in our department's newsletter.
+                    </p>
+                    <div class="text-pink-400 font-medium">Recognition: Featured in Department Newsletter</div>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Toolkit -->
+        <section id="toolkit" class="my-16 md:my-24 max-w-5xl mx-auto scroll-mt-24">
+            <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-4">My Toolkit</h2>
+            <p class="reveal text-center text-slate-300 mb-12">The apps I use to turn an idea into a finished film, podcast or poster</p>
+            <div class="dock reveal">
+                <div class="tool" style="--glow: #9999ff">
+                    <span class="tool-icon"><img src="assets/icons/after-effects.png" alt="" width="92" height="92"></span>
+                    <h3>After Effects</h3>
+                    <p>Motion graphics</p>
+                </div>
+                <div class="tool" style="--glow: #9999ff">
+                    <span class="tool-icon"><img src="assets/icons/premiere-pro.png" alt="" width="92" height="92"></span>
+                    <h3>Premiere Pro</h3>
+                    <p>Video editing</p>
+                </div>
+                <div class="tool" style="--glow: #9999ff">
+                    <span class="tool-icon"><img src="assets/icons/audition.png" alt="" width="92" height="92"></span>
+                    <h3>Adobe Audition</h3>
+                    <p>Podcast audio</p>
+                </div>
+                <div class="tool" style="--glow: #00c4cc">
+                    <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="canva-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00c4cc"/><stop offset="0.55" stop-color="#4f5be8"/><stop offset="1" stop-color="#7d2ae8"/></linearGradient></defs><rect width="24" height="24" fill="url(#canva-bg)"/><circle cx="12" cy="12" r="8.500" fill="#fff"/><g transform="translate(1.200 1.200) scale(0.9)"><path fill="url(#canva-bg)" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></g></svg></span>
+                    <h3>Canva</h3>
+                    <p>Graphic design</p>
+                </div>
+                <div class="tool" style="--glow: #d97757">
+                    <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#d97757"/><g transform="translate(4.500 4.500) scale(0.625)"><path fill="#faf9f5" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></svg></span>
+                    <h3>Claude</h3>
+                    <p>Animations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back Button -->
+        <div class="text-center mt-12 mb-8">
+            <a href="index.html" class="matrix-link inline-block bg-gradient-to-r from-pink-500 via-indigo-500 to-sky-500 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(244,114,182,0.5)]">
+                &larr; Return to Main Page
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // --- Dynamic Particle Network Background ---
+        const canvas = document.getElementById('dynamic-bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            update() {
+                // Move particle
+                this.x += this.directionX;
+                this.y += this.directionY;
+
+                // Wrap edges
+                if (this.x > canvas.width + this.size) this.x = -this.size;
+                if (this.x < -this.size) this.x = canvas.width + this.size;
+                if (this.y > canvas.height + this.size) this.y = -this.size;
+                if (this.y < -this.size) this.y = canvas.height + this.size;
+                
+                this.draw();
+            }
+        }
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particlesArray = [];
+            let numberOfParticles = Math.min(140, (canvas.width * canvas.height) / 10000);
+            const colors = ['#f472b6', '#818cf8', '#38bdf8'];
+
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                let directionX = (Math.random() * 0.4) - 0.2;
+                let directionY = (Math.random() * 0.4) - 0.2;
+                let color = colors[Math.floor(Math.random() * colors.length)];
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect() {
+            const pulse = (Math.sin(Date.now() * 0.0005) + 1) / 2; // value between 0 and 1
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                                 + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        let finalOpacity = opacityValue * 0.3 * (0.5 + pulse * 0.5);
+                        let lineColor = 'rgba(129, 140, 248, ' + finalOpacity + ')'; // Faint Indigo
+                        ctx.strokeStyle = lineColor;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+            requestAnimationFrame(animate);
+        }
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(init, 100);
+        });
+
+        init();
+        animate();
+
+        // --- Scroll animation for timeline items ---
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        timelineItems.forEach(item => observer.observe(item));
+
+        // --- Scroll reveal ---
+        document.querySelectorAll('[data-stagger]').forEach(container => {
+            container.querySelectorAll('.reveal').forEach((el, i) => {
+                el.style.setProperty('--reveal-delay', (i * 0.12).toFixed(2) + 's');
+            });
+        });
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add('revealed');
+                el.addEventListener('transitionend', function handler(ev) {
+                    if (ev.target !== el || ev.propertyName !== 'transform') return;
+                    el.classList.remove('reveal');
+                    el.removeEventListener('transitionend', handler);
+                });
+                revealObserver.unobserve(el);
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // --- Quote rotator ---
+        const quoteText = document.getElementById('quote-text');
+        const quoteDots = document.getElementById('quote-dots');
+        if (quoteText && quoteDots) {
+            const quotes = [
+                'Either be the best or different from the rest \u2014 the choice is yours.',
+                'Science explains how the world works; stories explain why it matters.',
+                'Every experiment is a story \u2014 some just need a better narrator.',
+                'Create for the curious, and the audience will find you.'
+            ];
+            let quoteIndex = 0;
+            let quoteTimer;
+
+            function showQuote(i) {
+                quoteIndex = i;
+                quoteText.classList.add('fading');
+                setTimeout(() => {
+                    quoteText.textContent = quotes[quoteIndex];
+                    quoteText.classList.remove('fading');
+                }, 450);
+                Array.from(quoteDots.children).forEach((d, di) => d.classList.toggle('active', di === i));
+            }
+            function restartQuoteTimer() {
+                clearInterval(quoteTimer);
+                quoteTimer = setInterval(() => showQuote((quoteIndex + 1) % quotes.length), 6000);
+            }
+
+            quotes.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'quote-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Show quote ' + (i + 1));
+                dot.addEventListener('click', () => {
+                    showQuote(i);
+                    restartQuoteTimer();
+                });
+                quoteDots.appendChild(dot);
+            });
+            restartQuoteTimer();
+        }
+
+        // --- Matrix rain transition on back links ---
+        document.querySelectorAll('.matrix-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                startMatrixTransition(link.getAttribute('href'));
+            });
+        });
+    </script>
+</body>
+</html>
