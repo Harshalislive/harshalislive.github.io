@@ -600,7 +600,6 @@
         .shell { transition: opacity 0.25s ease; }
         .shell .track { fill: none; stroke: #334155; stroke-width: 1.5; }
         .shell .fill { fill: none; stroke: #0ea5e9; stroke-width: 5; stroke-linecap: round; transition: stroke 0.25s ease; }
-        .shell.sample .fill { stroke-dasharray: 1 9; }
         .shell .hit { fill: none; stroke: transparent; stroke-width: 24; pointer-events: stroke; cursor: pointer; }
         .shell .e { fill: #e0f2fe; filter: drop-shadow(0 0 6px #38bdf8); }
         .atom-svg.picking .shell { opacity: 0.35; }
@@ -610,7 +609,6 @@
         .grade-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-top: 1rem; }
         .grade-item { padding: 0.45rem 0.1rem; border-radius: 0.6rem; border: 1px solid #475569; text-align: center; line-height: 1.3; color: #cbd5e1; font-size: 0.85rem; transition: border-color 0.2s ease, background 0.2s ease; }
         .grade-item strong { display: block; font-size: 1.15rem; color: #fff; }
-        .grade-item.sample { border-style: dashed; }
         .grade-item:hover, .grade-item.on { border-color: #ec4899; background: #0f172a; }
 
         /* ===== Hero Icon Links ===== */
@@ -1145,8 +1143,8 @@
                             <h3 class="text-xl font-bold text-white">Integrated BS-MS Program</h3>
                             <p class="text-sky-400 font-medium">IISER Thiruvananthapuram</p>
                             <p class="text-slate-400 text-sm mt-1">Chemistry major, Data Science minor &middot; Aug 2024 – Jul 2029 (expected)</p>
-                            <div id="cgpa-text"><!-- shown only while the grades atom is hidden -->
-                                <p class="mt-6">Current CGPA</p>
+                            <div id="cgpa-text"><!-- shown only if the grades atom cannot be drawn -->
+                                <p class="mt-6">CGPA after semester 4</p>
                                 <p class="text-white font-bold text-5xl">8.94<span class="text-xl font-medium text-slate-300"> / 10</span></p>
                             </div>
                             <p class="mt-6 mb-3 text-slate-300">Relevant coursework</p>
@@ -1834,41 +1832,30 @@
 
             // --- Grades atom ---
             // Each semester is an electron shell. The further round it fills, the higher the SGPA.
-            // TO UPDATE: type your real grades below and change "sample" to false for each one.
-            // While any value is still a sample, the atom is labelled as sample data and is
-            // only shown on this computer, never on the published website.
+            // TO UPDATE: add a line for each new semester. Leave cgpa as null until the official figure is out.
             const GRADES = [
-                { sem: 1, sgpa: 8.70, sgpaSample: true, cgpa: 8.70, cgpaSample: true },
-                { sem: 2, sgpa: 8.80, sgpaSample: true, cgpa: 8.75, cgpaSample: true },
-                { sem: 3, sgpa: 9.00, sgpaSample: true, cgpa: 8.83, cgpaSample: false },
-                { sem: 4, sgpa: 9.20, sgpaSample: true, cgpa: 8.94, cgpaSample: false },
-                { sem: 5, sgpa: 9.00, sgpaSample: true, cgpa: 8.95, cgpaSample: true }
+                { sem: 1, sgpa: 8.62, cgpa: 8.62 },
+                { sem: 2, sgpa: 8.74, cgpa: null },
+                { sem: 3, sgpa: 9.13, cgpa: 8.83 },
+                { sem: 4, sgpa: 9.30, cgpa: 8.94 },
+                { sem: 5, sgpa: 8.71, cgpa: null }
             ];
             (function drawGradesAtom() {
                 const figure = document.getElementById('grades-chart');
-                const anySample = GRADES.some(g => g.sgpaSample || g.cgpaSample);
-                const onThisComputer = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
-                if (anySample && !onThisComputer) {
-                    figure.parentElement.classList.remove('lg:grid-cols-2');
-                    figure.remove();
-                    return;
-                }
                 document.getElementById('cgpa-text').remove(); // the nucleus shows it instead
 
-                const latest = GRADES.filter(g => !g.cgpaSample).pop() || GRADES[GRADES.length - 1];
-                const mark = isSample => isSample ? ' (sample)' : '';
+                const latest = GRADES.filter(g => g.cgpa).pop();
                 const radius = i => 66 + i * 23;
                 const point = (r, share) => [180 + r * Math.sin(share * 2 * Math.PI), 180 - r * Math.cos(share * 2 * Math.PI)];
 
                 figure.innerHTML =
-                    '<figcaption class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mb-3"><span class="text-xl font-bold text-white brand">My grades, as an atom</span>' +
-                    (anySample ? '<span class="text-sm font-semibold px-2.5 py-1 rounded bg-amber-900 text-amber-100">Sample data, not real grades</span>' : '') + '</figcaption>' +
+                    '<figcaption class="mb-3 text-center text-xl font-bold text-white brand">My grades, as an atom</figcaption>' +
                     '<svg class="atom-svg" viewBox="0 0 360 360" aria-hidden="true"><defs><linearGradient id="nucleus-ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>' +
-                    GRADES.map((g, i) => '<g class="shell' + (g.sgpaSample ? ' sample' : '') + '" data-i="' + i + '"><circle class="track" cx="180" cy="180" r="' + radius(i) + '"/><path class="fill"/><circle class="e" r="6.500"/><circle class="hit" cx="180" cy="180" r="' + radius(i) + '"/></g>').join('') +
+                    GRADES.map((g, i) => '<g class="shell" data-i="' + i + '"><circle class="track" cx="180" cy="180" r="' + radius(i) + '"/><path class="fill"/><circle class="e" r="6.500"/><circle class="hit" cx="180" cy="180" r="' + radius(i) + '"/></g>').join('') +
                     '<circle cx="180" cy="180" r="50" fill="#0f172a" stroke="url(#nucleus-ring)" stroke-width="3"/>' +
                     '<g text-anchor="middle" fill="#e2e8f0" font-size="13"><text class="n-label" x="180" y="162"></text><text class="n-value brand" x="180" y="191" font-size="28" font-weight="700" fill="#fff"></text><text class="n-note" x="180" y="209"></text></g></svg>' +
-                    '<div class="grade-list">' + GRADES.map((g, i) => '<button type="button" class="grade-item' + (g.sgpaSample ? ' sample' : '') + '" data-i="' + i + '" aria-label="Semester ' + g.sem + ': SGPA ' + g.sgpa.toFixed(2) + mark(g.sgpaSample) + ', CGPA ' + g.cgpa.toFixed(2) + mark(g.cgpaSample) + '">Sem ' + g.sem + '<strong>' + g.sgpa.toFixed(2) + '</strong></button>').join('') + '</div>' +
-                    '<p class="mt-3 text-sm text-center">Each ring is one semester, starting from the inside. The fuller the ring, the higher the SGPA out of 10. Pick one to see its CGPA.</p>';
+                    '<div class="grade-list">' + GRADES.map((g, i) => '<button type="button" class="grade-item" data-i="' + i + '" aria-label="Semester ' + g.sem + ': SGPA ' + g.sgpa.toFixed(2) + (g.cgpa ? ', CGPA ' + g.cgpa.toFixed(2) : '') + '">Sem ' + g.sem + '<strong>' + g.sgpa.toFixed(2) + '</strong></button>').join('') + '</div>' +
+                    '<p class="mt-3 text-sm text-center">Each ring is one semester, starting from the inside. The fuller the ring, the higher the SGPA out of 10. Pick one to look closer.</p>';
 
                 const svg = figure.querySelector('.atom-svg');
                 const shells = [...figure.querySelectorAll('.shell')], items = [...figure.querySelectorAll('.grade-item')];
@@ -1877,8 +1864,8 @@
                     const g = GRADES[i];
                     svg.classList.toggle('picking', !!g);
                     [shells, items].forEach(list => list.forEach((el, n) => el.classList.toggle('on', n === i)));
-                    if (g) say('Sem ' + g.sem + ' SGPA', g.sgpa.toFixed(2), 'CGPA ' + g.cgpa.toFixed(2));
-                    else say('CGPA', latest.cgpa.toFixed(2), 'out of 10');
+                    if (g) say('Sem ' + g.sem + ' SGPA', g.sgpa.toFixed(2), g.cgpa ? 'CGPA ' + g.cgpa.toFixed(2) : 'out of 10');
+                    else say('CGPA', latest.cgpa.toFixed(2), 'after Sem ' + latest.sem);
                 }
                 [...shells, ...items].forEach(el => {
                     const i = Number(el.dataset.i);
