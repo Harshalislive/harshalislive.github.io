@@ -302,24 +302,21 @@
             color: rgba(56, 189, 248, 0.3);
             pointer-events: none;
         }
-        #quote-text { transition: opacity 0.45s ease; }
-        #quote-text.fading { opacity: 0; }
-        .quote-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            border: none;
-            padding: 0;
-            background: #475569;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        /* All quotes share one grid cell, so the box is always as tall as the longest one and never jumps */
+        .quote-stack { display: grid; align-items: center; }
+        .quote-stack blockquote { text-wrap: balance; }
+        @media (max-width: 639px) { .quote-stack { padding-top: 1.75rem; } }
+        .quote-stack > figure { grid-area: 1 / 1; transition: opacity 0.5s ease, visibility 0.5s; }
+        .quote-stack > figure:not(.showing) { opacity: 0; visibility: hidden; }
+        .quote-controls { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+        .quote-controls button {
+            width: 44px; height: 44px; border-radius: 50%;
+            display: grid; place-items: center;
+            color: #cbd5e1; border: 1px solid #475569;
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
-        .quote-dot:hover { background: #64748b; }
-        .quote-dot.active {
-            background: #38bdf8;
-            box-shadow: 0 0 8px #38bdf8;
-            transform: scale(1.3);
-        }
+        .quote-controls button:hover, .quote-controls button:focus-visible { color: #38bdf8; border-color: #38bdf8; }
+        .quote-controls svg { width: 20px; height: 20px; }
 
         @media (prefers-reduced-motion: reduce) {
             html.js .reveal { opacity: 1; transform: none; transition: none; }
@@ -438,9 +435,12 @@
             <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-12">Lines I Write &amp; Live By</h2>
             <div class="quote-box reveal glass-card rounded-2xl p-8 md:p-12 text-center relative">
                 <div class="quote-mark" aria-hidden="true">&ldquo;</div>
-                <p id="quote-text" class="text-xl md:text-2xl text-slate-200 font-medium leading-relaxed min-h-[6rem] flex items-center justify-center">Either be the best or different from the rest &mdash; the choice is yours.</p>
-                <p class="text-sky-400 mt-4 font-medium">&mdash; Harshal Chavan</p>
-                <div id="quote-dots" class="flex justify-center gap-2.5 mt-6"></div>
+                <div id="quote-stack" class="quote-stack">
+                    <figure class="showing">
+                        <blockquote class="text-xl md:text-2xl text-slate-200 font-medium leading-relaxed">Either be the best or different from the rest &mdash; the choice is yours.</blockquote>
+                        <figcaption class="text-sky-400 mt-4 font-medium">&mdash; Harshal Chavan</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -665,43 +665,80 @@
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         // --- Quote rotator ---
-        const quoteText = document.getElementById('quote-text');
-        const quoteDots = document.getElementById('quote-dots');
-        if (quoteText && quoteDots) {
-            const quotes = [
-                'Either be the best or different from the rest \u2014 the choice is yours.',
-                'Science explains how the world works; stories explain why it matters.',
-                'Every experiment is a story \u2014 some just need a better narrator.',
-                'Create for the curious, and the audience will find you.'
+        // TO ADD A QUOTE: add a line below as ["the quote", "who said it"].
+        const quoteStack = document.getElementById('quote-stack');
+        if (quoteStack) {
+            const moreQuotes = [
+                ["Science explains how the world works; stories explain why it matters.", "Harshal Chavan"],
+                ["Every experiment is a story — some just need a better narrator.", "Harshal Chavan"],
+                ["Create for the curious, and the audience will find you.", "Harshal Chavan"],
+                ["Sometimes you gotta wake up and tell yourself that you are far away from your dreams, cause then you don't need anyone to tell you what you should be doing when you are going through a rough phase.", "Harshal Chavan"],
+                ["You are capable of more than you know. Choose a goal that seems right for you and strive to be the best, however hard the path.", "E. O. Wilson"],
+                ["Arise, awake, and stop not till the goal is reached.", "Swami Vivekananda"],
+                ["You cannot believe in God until you believe in yourself.", "Swami Vivekananda"],
+                ["You have a right to perform your prescribed duty, but you are not entitled to the fruits of action.", "Bhagavad Gita 2.47"],
+                ["कोशिश करने वालों की हार नहीं होती।", "Sohan Lal Dwivedi"],
+                ["Your time is limited, so don't waste it living someone else's life.", "Steve Jobs"],
+                ["Two roads diverged in a wood, and I — I took the one less traveled by, and that has made all the difference.", "Robert Frost"],
+                ["Never measure the height of a mountain until you have reached the top. Then you will see how low it was.", "Dag Hammarskjöld"],
+                ["Rock bottom became the solid foundation on which I rebuilt my life.", "J. K. Rowling"],
+                ["Sometimes the bravest and most important thing you can do is just show up.", "Brené Brown"],
+                ["What you do makes a difference, and you have to decide what kind of difference you want to make.", "Jane Goodall"],
+                ["The people who are crazy enough to think they can change the world are the ones who do.", "Rob Siltanen"],
+                ["The happiness of your life depends on the quality of your thoughts.", "Paraphrased from Marcus Aurelius"],
+                ["Be not afraid of growing slowly; be afraid only of standing still.", "Proverb"],
+                ["The secret of getting ahead is getting started.", "Author unknown"],
+                ["If you choose not to find joy in the snow, you will have less joy in your life but still the same amount of snow.", "Author unknown"]
             ];
-            let quoteIndex = 0;
-            let quoteTimer;
-
-            function showQuote(i) {
-                quoteIndex = i;
-                quoteText.classList.add('fading');
-                setTimeout(() => {
-                    quoteText.textContent = quotes[quoteIndex];
-                    quoteText.classList.remove('fading');
-                }, 450);
-                Array.from(quoteDots.children).forEach((d, di) => d.classList.toggle('active', di === i));
+            // The first quote is always the favourite; the rest come in a new order on every visit
+            for (let i = moreQuotes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [moreQuotes[i], moreQuotes[j]] = [moreQuotes[j], moreQuotes[i]];
             }
-            function restartQuoteTimer() {
-                clearInterval(quoteTimer);
-                quoteTimer = setInterval(() => showQuote((quoteIndex + 1) % quotes.length), 6000);
-            }
-
-            quotes.forEach((_, i) => {
-                const dot = document.createElement('button');
-                dot.className = 'quote-dot' + (i === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', 'Show quote ' + (i + 1));
-                dot.addEventListener('click', () => {
-                    showQuote(i);
-                    restartQuoteTimer();
-                });
-                quoteDots.appendChild(dot);
+            const favourite = quoteStack.firstElementChild;
+            moreQuotes.forEach(([text, author]) => {
+                const figure = favourite.cloneNode(true);
+                figure.classList.remove('showing');
+                const words = figure.querySelector('blockquote');
+                words.textContent = text;
+                if (/[\u0900-\u097F]/.test(text)) words.lang = 'hi';
+                figure.querySelector('figcaption').textContent = '\u2014 ' + author;
+                quoteStack.appendChild(figure);
             });
-            restartQuoteTimer();
+
+            const figures = [...quoteStack.children];
+            const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+            const controls = document.createElement('div');
+            controls.className = 'quote-controls';
+            controls.innerHTML =
+                '<button type="button" aria-label="Previous quote">' + icon('M15 5l-7 7 7 7') + '</button>' +
+                '<button type="button"></button>' +
+                '<button type="button" aria-label="Next quote">' + icon('M9 5l7 7-7 7') + '</button>';
+            quoteStack.after(controls);
+            const [previousBtn, pauseBtn, nextBtn] = controls.children;
+
+            let current = 0, paused = false, timer;
+            function schedule() {
+                clearTimeout(timer);
+                // Longer quotes stay up longer: about 6 to 12 seconds
+                if (!paused) timer = setTimeout(() => show(current + 1), 4500 + figures[current].textContent.trim().length * 35);
+            }
+            function show(i) {
+                figures[current].classList.remove('showing');
+                current = (i + figures.length) % figures.length;
+                figures[current].classList.add('showing');
+                schedule();
+            }
+            function setPaused(value) {
+                paused = value;
+                pauseBtn.setAttribute('aria-label', paused ? 'Keep changing quotes' : 'Pause on this quote');
+                pauseBtn.innerHTML = icon(paused ? 'M8 5l11 7-11 7z' : 'M9 5v14M15 5v14');
+                schedule();
+            }
+            previousBtn.addEventListener('click', () => show(current - 1));
+            nextBtn.addEventListener('click', () => show(current + 1));
+            pauseBtn.addEventListener('click', () => setPaused(!paused));
+            setPaused(false);
         }
 
         // --- Matrix rain transition on back links ---
