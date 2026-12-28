@@ -460,6 +460,14 @@
         }
         .section-heading.revealed::after { transform: translateX(-50%) scaleX(1); }
 
+        /* ===== 3D Tilt Cards ===== */
+        .tilt-card {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            will-change: transform;
+        }
+        .tilt-card.tilting { transition: box-shadow 0.4s ease; }
+        .tilt-card:hover { box-shadow: 0 24px 48px -12px rgba(56, 189, 248, 0.25); }
+
         /* ===== Button Shine Sweep ===== */
         .btn-shine {
             position: relative;
@@ -488,6 +496,11 @@
         .pulse-ring { animation: pulseRing 2.6s cubic-bezier(0.66, 0, 0, 1) infinite; }
 
         /* ===== Skill Icon Bounce ===== */
+        .skill-card svg { transition: filter 0.3s ease; }
+        .skill-card:hover svg {
+            animation: skillBounce 0.6s ease;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7));
+        }
         @keyframes skillBounce {
             0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
             30% { transform: translateY(-8px) scale(1.15) rotate(-6deg); }
@@ -545,6 +558,37 @@
                 border-left: 3px solid #38bdf8;
             }
         }
+
+        /* ===== Video Tiles ===== */
+        .video-tile {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 0.9rem;
+            background: #172033;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .video-tile:hover, .video-tile:focus-visible { transform: translateY(-6px); border-color: #38bdf8; box-shadow: 0 16px 34px -16px rgba(56, 189, 248, 0.55); }
+        .video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1e293b; }
+        .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .video-tile:hover .video-thumb img { transform: scale(1.05); }
+        .video-play {
+            position: absolute; right: 0.75rem; bottom: 0.75rem;
+            width: 46px; height: 46px;
+            display: grid; place-items: center;
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .video-play svg { width: 22px; height: 22px; }
+        .video-tile:hover .video-play { background: #ec4899; transform: scale(1.1); }
+        .video-text { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.25rem 1.25rem; }
+        .video-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.3; color: #fff; }
+        .video-about { color: #cbd5e1; line-height: 1.5; }
+        .video-where { color: #7dd3fc; font-size: 0.925rem; }
 
         /* ===== 3D Molecule ===== */
         #molecule { height: clamp(250px, 32vw, 390px); cursor: grab; touch-action: pan-y; }
@@ -630,12 +674,14 @@
                 transform: none;
                 transition: none;
             }
-            .text-gradient, .pulse-ring, .scroll-indicator .wheel, .type-cursor {
+            .text-gradient, .pulse-ring, .scroll-indicator .wheel, .type-cursor,
+            .skill-card:hover svg {
                 animation: none !important;
             }
             .type-cursor { opacity: 0; }
             .project-dialog[open] { animation: none; }
             .section-heading::after { transition-duration: 0s; }
+            .tilt-card { transition: none; }
         }
 
     </style>
@@ -650,10 +696,13 @@
         <header id="header" class="glass-effect fixed top-0 left-0 right-0 z-50 transition-all duration-300">
             <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
                 <a href="#hero" class="text-xl font-bold text-white">Harshal Chavan</a>
-                <div class="hidden lg:flex text-[1.125rem] whitespace-nowrap space-x-6 items-center">
+                <div class="hidden lg:flex text-base xl:text-[1.125rem] whitespace-nowrap space-x-4 xl:space-x-6 items-center">
                     <a href="#about" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">About</a>
                     <a href="#research" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Research</a>
                     <a href="#education" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Education</a>
+                    <a href="#experience" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Experience</a>
+                    <a href="#skills" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Projects</a>
                     <a href="achievements.html" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Achievements</a>
                     <a href="creative.html" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Creative</a>
                     <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">CV</a>
@@ -669,6 +718,9 @@
                 <a href="#about" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">About</a>
                 <a href="#research" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Research</a>
                 <a href="#education" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Education</a>
+                <a href="#experience" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Experience</a>
+                <a href="#skills" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Skills</a>
+                <a href="#projects" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Projects</a>
                 <a href="achievements.html" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Achievements</a>
                 <a href="creative.html" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Creative</a>
                 <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">CV</a>
@@ -693,8 +745,8 @@
                                 Third-year BS-MS student at IISER Thiruvananthapuram. I simulate how proteins and peptides bind, make and measure organic radicals for molecular electronics, and I'm learning to bring deep learning into chemistry.
                             </p>
                             <div class="reveal flex flex-wrap items-center justify-center md:justify-start gap-4" style="--reveal-delay: 0.6s">
-                                <a href="#research" id="project-btn" class="project-btn btn-shine bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 px-6 rounded-lg transition-transform duration-300 transform hover:scale-105">
-                                    <span>See My Research</span>
+                                <a href="#projects" id="project-btn" class="project-btn btn-shine bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 px-6 rounded-lg transition-transform duration-300 transform hover:scale-105">
+                                    <span>View My Projects</span>
                                 </a>
                                 <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" class="btn-shine bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-lg transition-transform duration-300 transform hover:scale-105">Download CV</a>
                                 <div class="flex gap-3">
@@ -724,9 +776,29 @@
                         </div>
                     </div>
                 </div>
-                <a href="#about" class="scroll-indicator hidden md:inline-block" aria-label="Scroll down to About Me">
+                <a href="#focus" class="scroll-indicator hidden md:inline-block" aria-label="Scroll down to Research Focus">
                     <span class="mouse"><span class="wheel"></span></span>
                 </a>
+            </section>
+
+            <!-- Research Focus Section -->
+            <section id="focus" class="py-24">
+                <div class="reveal max-w-6xl mx-auto bg-[#172033]/95 rounded-2xl p-6 md:p-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">What I want to find out</h2>
+                        <p class="text-lg md:text-xl text-slate-200 mb-4">I want to understand how molecules recognize each other, and how small changes in their structure change what they do.</p>
+                        <p class="mb-4">In proteins, that means asking how a peptide finds its target and stays bound. In electronics, it means asking how one functional group changes the way electrons cross a molecule.</p>
+                        <p class="mb-6">I study these questions with simulation and experiment, and I'm learning machine learning so I can explore many more molecules.</p>
+                        <a href="#research" class="text-sky-300 hover:text-sky-200 font-semibold">See my research &rarr;</a>
+                    </div>
+                    <figure class="min-w-0">
+                        <div id="molecule" role="img" aria-label="Rotating 3D model of three p53 protein units bound to a DNA double helix"></div>
+                        <figcaption class="mt-3 text-sm text-slate-300">
+                            The tumor suppressor p53 holding DNA (pink). My second project at IIT Tirupati simulates p53 bound to DNA. Drag to turn it.
+                            <span class="block mt-1 text-slate-400">Model drawn from the public crystal structure <a href="https://www.rcsb.org/structure/1TUP" target="_blank" rel="noopener" class="underline hover:text-sky-300">PDB 1TUP</a>, Cho et al., <em>Science</em> (1994).</span>
+                        </figcaption>
+                    </figure>
+                </div>
             </section>
 
             <!-- About Section -->
@@ -770,10 +842,10 @@
                             </li>
                         </ul>
                         <p class="text-center mb-12">
-                            <a href="achievements.html" class="text-sky-400 hover:text-sky-300 font-medium">iGEM silver medal and other achievements &rarr;</a>
+                            <a href="achievements.html" class="text-sky-400 hover:text-sky-300 font-medium">See my achievements &rarr;</a>
                         </p>
                         <div class="text-center">
-                            <a href="creative.html" id="cyber-glitch-btn" class="creative-link relative inline-block group" aria-label="Enter my creative space — leadership, films and stories">
+                            <a href="creative.html" id="cyber-glitch-btn" class="creative-link relative inline-block group" aria-label="Enter my creative space — content creation beyond academics">
                                 <div class="creative-orb">
                                     <div class="creative-ring"></div>
                                     <div class="creative-core">
@@ -784,7 +856,7 @@
                                     <span class="creative-sparkle s3" aria-hidden="true">✦</span>
                                 </div>
                                 <span class="creative-label block mt-5 text-lg font-semibold">Enter My Creative Space</span>
-                                <span class="block mt-1 text-sm text-slate-300 transition-colors duration-300 group-hover:text-white">My leadership in iGEM, IEDC and the Content Creation Club, plus films &amp; stories</span>
+                                <span class="block mt-1 text-sm text-slate-300 transition-colors duration-300 group-hover:text-white">Beyond academics — iGEM &middot; IEDC &middot; Content Creation Club &middot; films &amp; stories</span>
                             </a>
                         </div>
                         <style>
@@ -889,87 +961,97 @@
                 </div>
             </section>
 
-            <!-- Research Section -->
+            <!-- Research Experience Section -->
             <section id="research" class="py-24">
-                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Research</h2>
-                <div class="max-w-6xl mx-auto space-y-8">
-                    <div class="reveal bg-[#172033]/95 rounded-lg p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                        <div>
-                            <h3 class="text-2xl md:text-3xl font-bold text-white mb-5">What I want to find out</h3>
-                            <p class="text-lg md:text-xl text-slate-200 mb-4">I want to understand how molecules recognize each other, and how small changes in their structure change what they do.</p>
-                            <p class="mb-4">In proteins, that means asking how a peptide finds its target and stays bound. In electronics, it means asking how one functional group changes the way electrons cross a molecule.</p>
-                            <p>I study these questions with simulation and experiment, and I'm learning machine learning so I can explore many more molecules.</p>
+                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Research Experience</h2>
+                <div class="max-w-4xl mx-auto space-y-8">
+                    <div class="reveal bg-[#172033]/95 rounded-lg p-8" style="--reveal-delay: 0.15s">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Research Intern</h3>
+                                <p class="text-emerald-400 font-medium">Department of Chemistry, IIT Tirupati</p>
+                                <p class="text-slate-400 text-sm mt-1">Mentor: Dr. Rajib Biswas</p>
+                            </div>
+                            <span class="text-slate-300 text-sm mt-3 md:mt-0 bg-slate-700 px-3 py-1 rounded-full whitespace-nowrap">May 2026 – Present</span>
                         </div>
-                    <figure class="min-w-0">
-                        <div id="molecule" role="img" aria-label="Rotating 3D model of three p53 protein units bound to a DNA double helix"></div>
-                        <figcaption class="mt-3 text-sm text-slate-300">
-                            The tumor suppressor p53 holding DNA (pink). My second project at IIT Tirupati simulates p53 bound to DNA. Drag to turn it.
-                            <span class="block mt-1 text-slate-400">Model drawn from the public crystal structure <a href="https://www.rcsb.org/structure/1TUP" target="_blank" rel="noopener" class="underline hover:text-sky-300">PDB 1TUP</a>, Cho et al., <em>Science</em> (1994).</span>
-                        </figcaption>
-                    </figure>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Using molecular dynamics and metadynamics to study how proteins bind and change shape, focusing on the anti-cancer peptide p28 and the protein HDM2.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Placed first among the candidates selected for the internship.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Running metadynamics in GROMACS and PLUMED to map the free-energy landscape of p28 binding to HDM2.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Built and debugged the full workflow on a SLURM computing cluster: MPI job launch, PLUMED topology input, and checkpoint restarts that preserve the bias.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Analyzing trajectories with contact maps in MDTraj and free-energy surfaces.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Second project: all-atom molecular dynamics of the tumor suppressor p53 bound to DNA, using the CHARMM36 force field.</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-6">
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">Metadynamics</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">GROMACS</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">PLUMED</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">MDTraj</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">CHARMM36</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">HPC / SLURM</span>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-stagger>
-                        <div class="reveal flex flex-col bg-[#172033]/95 rounded-lg p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-white">Simulating how proteins bind</h3>
-                            <p class="text-emerald-400 font-medium">Research Intern, Department of Chemistry, IIT Tirupati</p>
-                            <p class="text-slate-400 text-sm mt-1 mb-5">With Dr. Rajib Biswas &middot; May 2026 – Present</p>
-                            <ul class="space-y-3 text-slate-300 mb-6">
-                                <li class="flex items-start gap-3">
-                                    <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Using molecular dynamics and metadynamics to study how the anti-cancer peptide p28 binds the protein HDM2.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Built and debugged the full GROMACS and PLUMED workflow on a SLURM computing cluster.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Second project: all-atom molecular dynamics of the tumor suppressor p53 bound to DNA.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Placed first among the candidates selected for the internship.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2">
-                                <button type="button" data-dialog="project-p28" aria-haspopup="dialog" class="text-emerald-400 hover:text-emerald-300 font-medium text-left">More about this project &rarr;</button>
+                    <div class="reveal bg-[#172033]/95 rounded-lg p-8" style="--reveal-delay: 0.15s">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Research Intern</h3>
+                                <p class="text-sky-400 font-medium">IISER Thiruvananthapuram</p>
+                                <p class="text-slate-400 text-sm mt-1">Mentor: Dr. Jerry Alfred Fereiro</p>
                             </div>
+                            <span class="text-slate-300 text-sm mt-3 md:mt-0 bg-slate-700 px-3 py-1 rounded-full whitespace-nowrap">May 2025 – Present</span>
                         </div>
-                        <div class="reveal flex flex-col bg-[#172033]/95 rounded-lg p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-white">Organic radicals for molecular electronics</h3>
-                            <p class="text-sky-400 font-medium">Research Intern, IISER Thiruvananthapuram</p>
-                            <p class="text-slate-400 text-sm mt-1 mb-5">With Dr. Jerry Alfred Fereiro &middot; May 2025 – Present</p>
-                            <ul class="space-y-3 text-slate-300 mb-6">
-                                <li class="flex items-start gap-3">
-                                    <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Designing and synthesizing organic radicals to study how functional groups tune electron transport.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Measuring molecular junctions on a probe station to distinguish hopping from tunneling.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Confirming molecular structure and device integration with NMR spectroscopy and AFM.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                    <span>Running DFT calculations in ORCA to relate functional groups to conductance.</span>
-                                </li>
-                            </ul>
-                            <div class="mt-auto flex flex-wrap gap-x-6 gap-y-2">
-                                <button type="button" data-dialog="project-synthesis" aria-haspopup="dialog" class="text-sky-400 hover:text-sky-300 font-medium text-left">The lab work &rarr;</button>
-                                <button type="button" data-dialog="project-dft" aria-haspopup="dialog" class="text-sky-400 hover:text-sky-300 font-medium text-left">The calculations &rarr;</button>
-                            </div>
+                        <ul class="space-y-3 text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Designing and synthesizing organic radical molecules with varied functional groups to study how substituents tune electron transport.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Characterized molecular junctions with probe-station I–V and temperature-dependent measurements to distinguish hopping from tunneling.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Confirmed molecular structure and device integration using NMR spectroscopy and AFM.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-sky-400 flex-shrink-0" aria-hidden="true">▸</span>
+                                <span>Built molecular models in Avogadro and ran DFT calculations in ORCA on the HPC cluster to relate functional groups to conductance.</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-6">
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Molecular Electronics</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Organic Synthesis</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">DFT / ORCA</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">NMR Spectroscopy</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">AFM</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Probe Station</span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Education & Skills Section -->
+            <!-- Education & Learning Section -->
             <section id="education" class="py-24">
-                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Education &amp; Skills</h2>
-                <div class="max-w-6xl mx-auto">
+                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Education &amp; Learning</h2>
+                <div class="max-w-5xl mx-auto">
                     <div class="reveal bg-[#172033]/95 rounded-lg p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center" style="--reveal-delay: 0.15s">
                         <div>
                             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
@@ -998,52 +1080,236 @@
                         <!-- Filled in by the grades atom script at the bottom of the page -->
                         <figure id="grades-chart" class="min-w-0"></figure>
                     </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8" data-stagger>
-                        <div id="skills" class="reveal scroll-mt-24 bg-[#172033]/95 rounded-lg p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-white mb-5">Skills</h3>
-                            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 text-slate-300">
-                                <div>
-                                    <dt class="font-bold text-white">Molecular simulation</dt>
-                                    <dd>GROMACS, PLUMED, CHARMM36, MDTraj, PyMOL, VMD</dd>
-                                </div>
-                                <div>
-                                    <dt class="font-bold text-white">Quantum chemistry</dt>
-                                    <dd>DFT in ORCA, molecular modeling in Avogadro</dd>
-                                </div>
-                                <div>
-                                    <dt class="font-bold text-white">Programming &amp; data</dt>
-                                    <dd>Python, NumPy, SciPy, Pandas, Matplotlib, C/C++</dd>
-                                </div>
-                                <div>
-                                    <dt class="font-bold text-white">High-performance computing</dt>
-                                    <dd>Linux shell, SLURM, OpenMPI, cluster workflows</dd>
-                                </div>
-                                <div>
-                                    <dt class="font-bold text-white">Lab techniques</dt>
-                                    <dd>Organic synthesis, NMR (basic), AFM, probe-station I–V</dd>
-                                </div>
-                                <div>
-                                    <dt class="font-bold text-white">Media &amp; tools</dt>
-                                    <dd>Premiere Pro, After Effects, Audition, LabVIEW</dd>
-                                </div>
-                            </dl>
+                    <h3 class="reveal text-2xl font-bold text-white text-center mt-16 mb-8">What I'm learning now</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger>
+                        <div class="reveal bg-[#172033]/95 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-white mb-2">Molecular dynamics &amp; enhanced sampling</h4>
+                            <p class="text-slate-300 mb-4">Force fields, free-energy surfaces and well-tempered metadynamics, which I apply directly in my p28–HDM2 project.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">GROMACS</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">PLUMED</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">MDTraj</span>
+                            </div>
                         </div>
-                        <div class="reveal bg-[#172033]/95 rounded-lg p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-white mb-5">What I'm learning now</h3>
-                            <ul class="space-y-5 text-slate-300">
-                                <li>
-                                    <strong class="block text-white">Molecular dynamics &amp; enhanced sampling</strong>
-                                    Force fields, free-energy surfaces and well-tempered metadynamics, which I apply directly in my p28–HDM2 project.
-                                </li>
-                                <li>
-                                    <strong class="block text-white">Neural networks &amp; deep learning</strong>
-                                    Building and training networks in TensorFlow and Keras, and working on convolutional neural networks (CNNs).
-                                </li>
-                                <li>
-                                    <strong class="block text-white">Deep learning for chemistry</strong>
-                                    Reading Andrew White's <a href="https://dmol.pub/" target="_blank" rel="noopener" class="text-sky-400 hover:text-sky-300 underline">Deep Learning for Molecules and Materials</a> to connect machine learning with molecular simulation.
-                                </li>
-                            </ul>
+                        <div class="reveal bg-[#172033]/95 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-white mb-2">Neural networks &amp; deep learning</h4>
+                            <p class="text-slate-300 mb-4">Building and training networks in TensorFlow and Keras, and working on convolutional neural networks (CNNs).</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">TensorFlow</span>
+                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">Keras</span>
+                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">CNNs</span>
+                            </div>
+                        </div>
+                        <div class="reveal bg-[#172033]/95 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-white mb-2">Deep learning for chemistry</h4>
+                            <p class="text-slate-300 mb-4">Reading Andrew White's <a href="https://dmol.pub/" target="_blank" rel="noopener" class="text-sky-400 hover:text-sky-300 underline">Deep Learning for Molecules and Materials</a> to connect machine learning with molecular simulation.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Molecular ML</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leadership Experience Section -->
+            <section id="experience" class="py-24">
+                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Leadership &amp; Campus Experience</h2>
+                <div class="reveal max-w-4xl mx-auto bg-[#172033]/95 rounded-lg divide-y divide-slate-700/60" style="--reveal-delay: 0.15s">
+                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
+                        <img src="assets/icons/c3-logo.webp" alt="Content Creation Club logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Content Creation Club (C³)</h3>
+                            <p class="text-pink-400 font-medium">Founder &amp; Head</p>
+                            <p class="text-slate-400 text-sm mt-1 mb-3">IISER Thiruvananthapuram &middot; 2025 – Present</p>
+                            <p class="text-slate-300">I founded and lead a student science-communication team of 50+ members across six creative departments, producing faculty podcasts, documentaries and lab tours. Content I've produced and coordinated has reached 395,000+ lifetime YouTube views and 9,800+ hours of watch time. I also launched Research Reels 1.0, a campus-wide competition in which 290+ students turn faculty research into short videos.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
+                        <img src="assets/icons/igem-sanjeevani-logo.webp" alt="iGEM Team Sanjeevani logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">iGEM IISER TVM</h3>
+                            <p class="text-emerald-400 font-medium">Content Head &amp; Outreach Member</p>
+                            <p class="text-slate-400 text-sm mt-1">Team Sanjeevani, synthetic biology &middot; 2026</p>
+                            <p class="mt-2 mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-300/60 bg-slate-300/10 px-3 py-0.5 text-sm font-semibold text-slate-100"><svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2l4 7M18 2l-4 7"/><circle cx="12" cy="15.5" r="6" fill="#cbd5e1" stroke="#f1f5f9" stroke-width="1.5"/></svg>Silver Medal, iGEM 2026</p>
+                            <p class="text-slate-300">Sanjeevani engineers the moss <em>Physcomitrium patens</em> to take up heavy metals from mining-contaminated land. I lead the team's science communication, scripted and produced the Ground Zero video series on heavy-metal pollution, and work on outreach and Human Practices.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
+                        <img src="assets/icons/iedc-logo.webp" alt="IEDC IISER TVM logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">IEDC IISER TVM</h3>
+                            <p class="text-indigo-400 font-medium">Founding Member; Branding &amp; Marketing Lead</p>
+                            <p class="text-slate-400 text-sm mt-1 mb-3">Innovation &amp; Entrepreneurship Development Centre, under Kerala Startup Mission &middot; 2026 – Present</p>
+                            <p class="text-slate-300">I helped set up the centre and its council, designed its logo and visual identity, and established its social media presence. I work across departments on events that support student innovation.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
+                        <img src="assets/icons/paradeigma-logo.webp" alt="Paradeigma logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Paradeigma</h3>
+                            <p class="text-sky-400 font-medium">Science media venture</p>
+                            <p class="text-slate-400 text-sm mt-1 mb-3">In development</p>
+                            <p class="text-slate-300">A science media hub I'm building to connect researchers, startups and the public through explainers, conversations and films.</p>
+                            <a href="https://paradeigma.in" target="_blank" rel="noopener" class="inline-block mt-3 text-sky-400 hover:text-sky-300 font-medium">Visit paradeigma.in</a>
+                        </div>
+                    </div>
+                </div>
+                <p class="reveal max-w-4xl mx-auto text-center text-slate-300 mt-8">Also volunteered on stage at <span class="text-slate-300">Chemistry is Fun</span>, a live experiment session by Prof. Uday Maitra and Prof. Samita Maitra (2025).</p>
+                <p class="reveal text-center mt-8">
+                    <a href="creative.html" class="text-sky-400 hover:text-sky-300 font-medium">See my creative work &rarr;</a>
+                </p>
+            </section>
+
+            <!-- Science Communication Section -->
+            <section id="scicomm" class="py-24">
+                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-6">Science Communication</h2>
+                <p class="reveal text-center max-w-2xl mx-auto mb-12">Conversations with scientists, and films from our campus.</p>
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger>
+                    <a href="https://www.youtube.com/watch?v=0fiNxU2aNho" target="_blank" rel="noopener" class="video-tile reveal">
+                        <span class="video-thumb"><img src="https://i.ytimg.com/vi/0fiNxU2aNho/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></span>
+                        <span class="video-text">
+                            <span class="video-title">Will AI take over mathematics?</span>
+                            <span class="video-about">A mathematician reacts, with Dr. Sheetal Dharmatti</span>
+                            <span class="video-where">The Science Scoop &middot; 21 min</span>
+                        </span>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=7-rJYSHchGQ" target="_blank" rel="noopener" class="video-tile reveal">
+                        <span class="video-thumb"><img src="https://i.ytimg.com/vi/7-rJYSHchGQ/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></span>
+                        <span class="video-text">
+                            <span class="video-title">What It Takes to Be a Scientist</span>
+                            <span class="video-about">Prof. Joy Mitra on science and communicating it</span>
+                            <span class="video-where">The Science Scoop &middot; 41 min</span>
+                        </span>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=JrfkyfBsigg" target="_blank" rel="noopener" class="video-tile reveal">
+                        <span class="video-thumb"><img src="https://i.ytimg.com/vi/JrfkyfBsigg/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></span>
+                        <span class="video-text">
+                            <span class="video-title">IISER TVM Campus Tour</span>
+                            <span class="video-about">A film around our campus, with 290,000+ views</span>
+                            <span class="video-where">IISER TVM Campus Tour &middot; 14 min</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="reveal text-center mt-8">
+                    <a href="https://www.youtube.com/@TheScienceScoop-t8f" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 font-semibold">Watch The Science Scoop on YouTube &rarr;</a>
+                </p>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="py-24">
+                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Technical Skills</h2>
+                <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-center" data-stagger>
+                    <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/70 transition-colors transform hover:-translate-y-1">
+                        <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M6.05 17.95l-1.414 1.414m13.314 0l-1.414-1.414M6.05 6.05l-1.414-1.414"></path></svg>
+                        <h3 class="font-semibold text-white mb-2">Molecular Simulation</h3>
+                        <p class="text-slate-300">GROMACS, PLUMED, CHARMM36, MDTraj, PyMOL, VMD</p>
+                    </div>
+                    <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/70 transition-colors transform hover:-translate-y-1">
+                        <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6" stroke-width="1.5"></circle><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke-width="1.5"></ellipse><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke-width="1.5" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke-width="1.5" transform="rotate(120 12 12)"></ellipse></svg>
+                        <h3 class="font-semibold text-white mb-2">Quantum Chemistry</h3>
+                        <p class="text-slate-300">DFT in ORCA, molecular modeling in Avogadro</p>
+                    </div>
+                    <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/70 transition-colors transform hover:-translate-y-1">
+                        <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        <h3 class="font-semibold text-white mb-2">Programming &amp; Data</h3>
+                        <p class="text-slate-300">Python, NumPy, SciPy, Pandas, Matplotlib, C/C++</p>
+                    </div>
+                    <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/70 transition-colors transform hover:-translate-y-1">
+                        <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <h3 class="font-semibold text-white mb-2">High-Performance Computing</h3>
+                        <p class="text-slate-300">Linux shell, SLURM, OpenMPI, cluster workflows</p>
+                    </div>
+                    <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/70 transition-colors transform hover:-translate-y-1">
+                        <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3h6M10 3v6L4.5 18.2A1.9 1.9 0 006.1 21h11.8a1.9 1.9 0 001.6-2.8L14 9V3M7.5 15h9"></path></svg>
+                        <h3 class="font-semibold text-white mb-2">Lab Techniques</h3>
+                        <p class="text-slate-300">Organic synthesis, NMR (basic), AFM, probe-station I–V</p>
+                    </div>
+                    <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/70 transition-colors transform hover:-translate-y-1">
+                        <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <h3 class="font-semibold text-white mb-2">Media &amp; Tools</h3>
+                        <p class="text-slate-300">Premiere Pro, After Effects, Audition, LabVIEW</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="py-24">
+                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Featured Projects</h2>
+                <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8" data-stagger>
+                    <!-- Project Card: p28-HDM2 metadynamics -->
+                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
+                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-emerald-900/60 flex items-center justify-center">
+                            <svg class="w-24 h-24 text-emerald-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2 7c2.5 0 3 9 5.5 9S10 5 12.500 5 15 18 17.500 18 19.500 11 22 11"/><circle cx="7.500" cy="16" r="1.300" stroke-width="1"/><circle cx="17.500" cy="18" r="1.300" stroke-width="1"/></svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Metadynamics of a Peptide–Protein Complex</h3>
+                            <p class="text-slate-300 mb-4">Simulating how p28, a peptide derived from the bacterial protein azurin, binds HDM2, the protein that switches off the tumor suppressor p53. With Dr. Rajib Biswas, IIT Tirupati.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">GROMACS</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">PLUMED</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">Metadynamics</span>
+                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">MDTraj</span>
+                            </div>
+                            <div class="flex space-x-4 mt-4">
+                                <button type="button" data-dialog="project-p28" aria-haspopup="dialog" class="text-emerald-400 hover:text-emerald-300 font-medium">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 1: Organic Radical Synthesis -->
+                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
+                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-sky-900/60 flex items-center justify-center">
+                            <svg class="w-24 h-24 text-sky-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Organic Radical Synthesis & Characterization</h3>
+                            <p class="text-slate-300 mb-4">Designed and synthesized organic radical molecules for molecular electronic devices. Characterized molecular junctions via probe station I–V curves, temperature-dependent transport studies, NMR spectroscopy, and AFM analysis. With Dr. Jerry Alfred Fereiro, IISER Thiruvananthapuram.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Organic Synthesis</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">NMR Spectroscopy</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">AFM</span>
+                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Probe Station</span>
+                            </div>
+                            <div class="flex space-x-4 mt-4">
+                                <button type="button" data-dialog="project-synthesis" aria-haspopup="dialog" class="text-sky-400 hover:text-sky-300 font-medium">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 2: DFT Study -->
+                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
+                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-indigo-900/60 flex items-center justify-center">
+                            <svg class="w-24 h-24 text-indigo-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Molecular Electronics DFT Study</h3>
+                            <p class="text-slate-300 mb-4">Conducted DFT calculations using ORCA on an HPC cluster to analyze the electronic structure of organic radicals. Studied the impact of functional groups on conductance properties using Avogadro for molecular modeling.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">Python</span>
+                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">ORCA</span>
+                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">Avogadro</span>
+                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">DFT</span>
+                            </div>
+                            <div class="flex space-x-4 mt-4">
+                                <button type="button" data-dialog="project-dft" aria-haspopup="dialog" class="text-indigo-400 hover:text-indigo-300 font-medium">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Card 3: Content Creation -->
+                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
+                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-pink-900/60 flex items-center justify-center">
+                            <svg class="w-24 h-24 text-pink-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Science Communication & Content Creation</h3>
+                            <p class="text-slate-300 mb-4">Founded the Content Creation Club (C³) at IISER TVM, producing faculty podcasts, documentaries and lab tours. Launched Research Reels 1.0, where 290+ students turn faculty research into short videos.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-pink-900 text-pink-100 text-sm font-medium px-2.5 py-0.5 rounded">Adobe Premiere Pro</span>
+                                <span class="bg-pink-900 text-pink-100 text-sm font-medium px-2.5 py-0.5 rounded">After Effects</span>
+                                <span class="bg-pink-900 text-pink-100 text-sm font-medium px-2.5 py-0.5 rounded">Science Communication</span>
+                            </div>
+                            <div class="flex space-x-4 mt-4">
+                                <a href="creative.html" class="text-pink-400 hover:text-pink-300 font-medium">View Creative Work</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1102,7 +1368,7 @@
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                <span>Built and debugged the workflow on a SLURM cluster: MPI job launch, PLUMED topology input, and checkpoint restarts that preserve the bias.</span>
+                                <span>Built and debugged the workflow on a SLURM cluster, including checkpoint restarts that preserve the bias.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
@@ -1110,7 +1376,7 @@
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="text-emerald-400 flex-shrink-0" aria-hidden="true">▸</span>
-                                <span>A second project uses all-atom molecular dynamics and the CHARMM36 force field to simulate p53 bound to DNA.</span>
+                                <span>A companion project simulates p53 bound to DNA.</span>
                             </li>
             </ul>
             <div class="flex flex-wrap gap-2 mt-6">
@@ -1533,6 +1799,23 @@
                     }
                 }
                 setTimeout(typeLoop, 2800);
+            }
+
+            // --- 3D Tilt Effect on Project Cards ---
+            if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const px = (e.clientX - rect.left) / rect.width - 0.5;
+                        const py = (e.clientY - rect.top) / rect.height - 0.5;
+                        card.classList.add('tilting');
+                        card.style.transform = 'perspective(900px) rotateX(' + (-py * 10).toFixed(2) + 'deg) rotateY(' + (px * 12).toFixed(2) + 'deg) translateY(-6px) scale(1.02)';
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.classList.remove('tilting');
+                        card.style.transform = '';
+                    });
+                });
             }
 
             window.addEventListener('scroll', updateProgress, { passive: true });
