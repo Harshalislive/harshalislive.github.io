@@ -19,9 +19,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <script>document.documentElement.classList.add('js');</script>
     <script src="matrix-transition.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="assets/tailwind-3.4.17.js"></script>
+    <script defer src="assets/three-r128.min.js"></script>
     <script defer src="molecule.js"></script>
+    <script defer src="search.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -737,6 +738,10 @@
         <header id="header" class="glass-effect fixed top-0 left-0 right-0 z-50 transition-all duration-300">
             <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
                 <a href="#hero" class="text-xl font-bold text-white">Harshal Chavan</a>
+                <button type="button" class="search-open -my-2 ml-auto mr-3 lg:mr-5 flex items-center justify-center xl:justify-start gap-2 w-11 h-11 xl:w-48 xl:px-4 rounded-full border border-slate-600 bg-slate-800/80 text-slate-300 hover:text-white hover:border-sky-400 transition-colors" aria-label="Search this website" aria-haspopup="dialog">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                    <span class="hidden xl:inline">Search</span>
+                </button>
                 <div class="hidden lg:flex text-base xl:text-[1.125rem] whitespace-nowrap space-x-4 xl:space-x-6 items-center">
                     <a href="#about" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">About</a>
                     <a href="#research" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Research</a>
@@ -1009,7 +1014,7 @@
                     <div class="reveal bg-[#172033]/95 rounded-lg p-8" style="--reveal-delay: 0.15s">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
                             <div>
-                                <h3 class="text-xl font-bold text-white">Research Intern</h3>
+                                <h3 id="research-iit-tirupati" data-search-title="Research Intern, IIT Tirupati" data-search="internship research experience" class="text-xl font-bold text-white scroll-mt-36">Research Intern</h3>
                                 <p class="text-emerald-400 font-medium">Department of Chemistry, IIT Tirupati</p>
                                 <p class="text-slate-400 text-sm mt-1">Mentor: Dr. Rajib Biswas</p>
                             </div>
@@ -1049,7 +1054,7 @@
                     <div class="reveal bg-[#172033]/95 rounded-lg p-8" style="--reveal-delay: 0.15s">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
                             <div>
-                                <h3 class="text-xl font-bold text-white">Research Intern</h3>
+                                <h3 id="research-iiser-tvm" data-search-title="Research Intern, IISER Thiruvananthapuram" data-search="internship research experience" class="text-xl font-bold text-white scroll-mt-36">Research Intern</h3>
                                 <p class="text-sky-400 font-medium">IISER Thiruvananthapuram</p>
                                 <p class="text-slate-400 text-sm mt-1">Mentor: Dr. Jerry Alfred Fereiro</p>
                             </div>
@@ -1120,7 +1125,7 @@
                         <div class="project-pic"><img src="assets/project-scicomm.webp" alt="Illustration of a studio microphone in front of a glowing sound wave" width="1200" height="675" loading="lazy"></div>
                         <div class="project-body">
                             <p class="project-meta"><strong>IISER Thiruvananthapuram</strong> &middot; 2025 – Present</p>
-                            <h3 class="text-2xl font-bold text-white mb-2">Science Communication &amp; Content Creation</h3>
+                            <h3 id="project-scicomm" class="text-2xl font-bold text-white mb-2 scroll-mt-36">Science Communication &amp; Content Creation</h3>
                             <p class="text-slate-300 mb-5">Founder of the Content Creation Club (C³): faculty podcasts, documentaries, lab tours, and a reels competition with 290+ students.</p>
                             <a href="creative.html" class="project-open">View creative work <svg class="project-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                         </div>
@@ -1137,7 +1142,7 @@
                             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
                                 <span class="self-start sm:self-auto flex-shrink-0 rounded-lg bg-white p-2.5"><img src="assets/icons/iiser-tvm-logo.webp" alt="IISER Thiruvananthapuram logo" width="360" height="199" loading="lazy" class="w-28 h-auto"></span>
                                 <div>
-                                    <h3 class="text-xl font-bold text-white">Integrated BS-MS Program</h3>
+                                    <h3 data-search="grades marks CGPA SGPA GPA semester college university" class="text-xl font-bold text-white scroll-mt-36">Integrated BS-MS Program</h3>
                                     <p class="text-sky-400 font-medium">IISER Thiruvananthapuram</p>
                                     <p class="text-slate-400 text-sm mt-1">Chemistry major, Data Science minor<br>Aug 2024 – Jul 2029 (expected)</p>
                                 </div>
@@ -1160,10 +1165,10 @@
                         <!-- Filled in by the grades atom script at the bottom of the page -->
                         <figure id="grades-chart" class="min-w-0"></figure>
                     </div>
-                    <h3 class="on-grid reveal text-2xl font-bold text-white text-center mt-16 mb-8">What I'm learning now</h3>
+                    <h3 id="learning" class="on-grid reveal text-2xl font-bold text-white text-center mt-16 mb-8 scroll-mt-36">What I'm learning now</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger>
                         <div class="reveal bg-[#172033]/95 rounded-lg p-6">
-                            <h4 class="text-lg font-bold text-white mb-2">Molecular dynamics &amp; enhanced sampling</h4>
+                            <h4 id="learning-md" class="text-lg font-bold text-white mb-2 scroll-mt-36">Molecular dynamics &amp; enhanced sampling</h4>
                             <p class="text-slate-300 mb-4">Force fields, free-energy surfaces and well-tempered metadynamics, which I apply directly in my p28–HDM2 project.</p>
                             <div class="flex flex-wrap gap-2">
                                 <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">GROMACS</span>
@@ -1172,7 +1177,7 @@
                             </div>
                         </div>
                         <div class="reveal bg-[#172033]/95 rounded-lg p-6">
-                            <h4 class="text-lg font-bold text-white mb-2">Neural networks &amp; deep learning</h4>
+                            <h4 id="learning-neural-networks" class="text-lg font-bold text-white mb-2 scroll-mt-36">Neural networks &amp; deep learning</h4>
                             <p class="text-slate-300 mb-4">Building and training networks in TensorFlow and Keras, and working on convolutional neural networks (CNNs).</p>
                             <div class="flex flex-wrap gap-2">
                                 <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">TensorFlow</span>
@@ -1181,7 +1186,7 @@
                             </div>
                         </div>
                         <div class="reveal bg-[#172033]/95 rounded-lg p-6">
-                            <h4 class="text-lg font-bold text-white mb-2">Deep learning for chemistry</h4>
+                            <h4 id="learning-chemistry" class="text-lg font-bold text-white mb-2 scroll-mt-36">Deep learning for chemistry</h4>
                             <p class="text-slate-300 mb-4">Reading Andrew White's <a href="https://dmol.pub/" target="_blank" rel="noopener" class="text-sky-400 hover:text-sky-300 underline">Deep Learning for Molecules and Materials</a> to connect machine learning with molecular simulation.</p>
                             <div class="flex flex-wrap gap-2">
                                 <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Molecular ML</span>
@@ -1198,32 +1203,32 @@
                 <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-center" data-stagger>
                     <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/95 transition-colors transform hover:-translate-y-1">
                         <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M6.05 17.95l-1.414 1.414m13.314 0l-1.414-1.414M6.05 6.05l-1.414-1.414"></path></svg>
-                        <h3 class="font-semibold text-white mb-2">Molecular Simulation</h3>
+                        <h3 id="skill-simulation" class="font-semibold text-white mb-2 scroll-mt-36">Molecular Simulation</h3>
                         <p class="text-slate-300">GROMACS, PLUMED, CHARMM36, MDTraj, PyMOL, VMD</p>
                     </div>
                     <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/95 transition-colors transform hover:-translate-y-1">
                         <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6" stroke-width="1.5"></circle><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke-width="1.5"></ellipse><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke-width="1.5" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke-width="1.5" transform="rotate(120 12 12)"></ellipse></svg>
-                        <h3 class="font-semibold text-white mb-2">Quantum Chemistry</h3>
+                        <h3 id="skill-quantum" class="font-semibold text-white mb-2 scroll-mt-36">Quantum Chemistry</h3>
                         <p class="text-slate-300">DFT in ORCA, molecular modeling in Avogadro</p>
                     </div>
                     <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/95 transition-colors transform hover:-translate-y-1">
                         <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                        <h3 class="font-semibold text-white mb-2">Programming &amp; Data</h3>
+                        <h3 id="skill-programming" class="font-semibold text-white mb-2 scroll-mt-36">Programming &amp; Data</h3>
                         <p class="text-slate-300">Python, NumPy, SciPy, Pandas, Matplotlib, C/C++</p>
                     </div>
                     <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/95 transition-colors transform hover:-translate-y-1">
                         <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        <h3 class="font-semibold text-white mb-2">High-Performance Computing</h3>
+                        <h3 id="skill-hpc" class="font-semibold text-white mb-2 scroll-mt-36">High-Performance Computing</h3>
                         <p class="text-slate-300">Linux shell, SLURM, OpenMPI, cluster workflows</p>
                     </div>
                     <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/95 transition-colors transform hover:-translate-y-1">
                         <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3h6M10 3v6L4.5 18.2A1.9 1.9 0 006.1 21h11.8a1.9 1.9 0 001.6-2.8L14 9V3M7.5 15h9"></path></svg>
-                        <h3 class="font-semibold text-white mb-2">Lab Techniques</h3>
+                        <h3 id="skill-lab" class="font-semibold text-white mb-2 scroll-mt-36">Lab Techniques</h3>
                         <p class="text-slate-300">Organic synthesis, NMR (basic), AFM, probe-station I–V</p>
                     </div>
                     <div class="skill-card reveal flex flex-col items-center p-6 bg-[#172033]/95 rounded-lg hover:bg-slate-700/95 transition-colors transform hover:-translate-y-1">
                         <svg class="w-12 h-12 mb-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        <h3 class="font-semibold text-white mb-2">Media &amp; Tools</h3>
+                        <h3 id="skill-media" class="font-semibold text-white mb-2 scroll-mt-36">Media &amp; Tools</h3>
                         <p class="text-slate-300">Premiere Pro, After Effects, Audition, LabVIEW</p>
                     </div>
                 </div>
@@ -1268,7 +1273,7 @@
             </section>
 
             <!-- Contact Section -->
-            <section id="contact" class="py-24">
+            <section id="contact" data-search="contact email mail message linkedin github" class="py-24">
                 <div class="reveal max-w-3xl mx-auto text-center bg-[#172033]/95 rounded-lg p-8">
                     <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-white mb-4">Get In Touch</h2>
                     <p class="text-slate-300 text-lg mb-8">
@@ -1916,19 +1921,6 @@
             window.addEventListener('resize', handleResize);
             
             handleScroll(); // Initial call
-
-            // Arriving at a section from another page: line it up again once the page has settled,
-            // because fonts and pictures can still move things. Stops as soon as the visitor scrolls.
-            const arrival = document.getElementById(location.hash.slice(1));
-            if (arrival) {
-                let visitorMoved = false;
-                ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
-                    window.addEventListener(type, () => { visitorMoved = true; }, { once: true, passive: true }));
-                const lineUp = () => {
-                    if (!visitorMoved && Math.abs(arrival.getBoundingClientRect().top) > 2) arrival.scrollIntoView();
-                };
-                window.addEventListener('load', () => [1200, 2200, 3500].forEach(ms => setTimeout(lineUp, ms)));
-            }
 
             // Copy the email address; if the browser blocks copying, select it so it can be copied by hand
             const copyBtn = document.getElementById('copy-email'), emailText = document.getElementById('email-text');

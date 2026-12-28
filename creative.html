@@ -17,7 +17,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <script>document.documentElement.classList.add('js');</script>
     <script src="matrix-transition.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/tailwind-3.4.17.js"></script>
+    <script defer src="search.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -338,6 +339,10 @@
         <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-sm border-b border-slate-700/50">
             <div class="container mx-auto px-6 py-4 flex justify-between items-center">
                 <a href="index.html" class="matrix-link text-xl font-bold text-white hover:text-sky-400 transition-colors">← Back to Main</a>
+                <button type="button" class="search-open -my-2 ml-auto md:mr-6 flex items-center justify-center xl:justify-start gap-2 w-11 h-11 xl:w-48 xl:px-4 rounded-full border border-slate-600 bg-slate-800/80 text-slate-300 hover:text-white hover:border-sky-400 transition-colors" aria-label="Search this website" aria-haspopup="dialog">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                    <span class="hidden xl:inline">Search</span>
+                </button>
                 <div class="hidden md:flex space-x-6 items-center">
                     <a href="#roles" class="text-slate-300 hover:text-sky-400 transition-colors">Leadership</a>
                     <a href="#films" class="text-slate-300 hover:text-sky-400 transition-colors">Films</a>
@@ -363,7 +368,7 @@
                 <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #f472b6">
                     <img src="assets/icons/c3-logo.webp" alt="Content Creation Club logo" width="240" height="240" loading="lazy" class="role-logo">
                     <span class="role-badge">Founder &amp; Head</span>
-                    <h3 class="text-xl font-bold text-white mt-3 mb-1">Content Creation Club (C³)</h3>
+                    <h3 id="role-c3" class="text-xl font-bold text-white mt-3 mb-1 scroll-mt-36">Content Creation Club (C³)</h3>
                     <p class="text-sm text-slate-400 mb-3">IISER Thiruvananthapuram &middot; 2025 – Present</p>
                     <p class="text-slate-200 leading-relaxed">I founded and lead a student science-communication team of 50+ members across six creative departments, producing faculty podcasts, documentaries and lab tours. Content I've produced and coordinated has reached 395,000+ lifetime YouTube views and 9,800+ hours of watch time. I also launched Research Reels 1.0, a campus-wide competition in which 290+ students turn faculty research into short videos.</p>
                     <div class="flex flex-wrap gap-2 mt-4">
@@ -375,7 +380,7 @@
                 <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #38bdf8">
                     <img src="assets/icons/igem-sanjeevani-logo.webp" alt="iGEM Team Sanjeevani logo" width="240" height="240" loading="lazy" class="role-logo">
                     <span class="role-badge">Content Head &amp; Outreach Member</span>
-                    <h3 class="text-xl font-bold text-white mt-3 mb-1">iGEM IISER TVM</h3>
+                    <h3 id="role-igem" class="text-xl font-bold text-white mt-3 mb-1 scroll-mt-36">iGEM IISER TVM</h3>
                     <p class="text-sm text-slate-400 mb-3">Team Sanjeevani, synthetic biology &middot; 2026</p>
                     <p class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-300/60 bg-slate-300/10 px-3 py-0.5 text-sm font-semibold text-slate-100"><svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2l4 7M18 2l-4 7"/><circle cx="12" cy="15.5" r="6" fill="#cbd5e1" stroke="#f1f5f9" stroke-width="1.5"/></svg>Silver Medal, iGEM 2026</p>
                     <p class="text-slate-200 leading-relaxed">Sanjeevani engineers the moss <em>Physcomitrium patens</em> to take up heavy metals from mining-contaminated land. I lead the team's science communication, scripted and produced the Ground Zero video series on heavy-metal pollution, and work on outreach, social media and Human Practices.</p>
@@ -388,7 +393,7 @@
                 <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #818cf8">
                     <img src="assets/icons/iedc-logo.webp" alt="IEDC IISER TVM logo" width="240" height="240" loading="lazy" class="role-logo">
                     <span class="role-badge">Founding Member; Branding &amp; Marketing Lead</span>
-                    <h3 class="text-xl font-bold text-white mt-3 mb-1">IEDC IISER TVM</h3>
+                    <h3 id="role-iedc" class="text-xl font-bold text-white mt-3 mb-1 scroll-mt-36">IEDC IISER TVM</h3>
                     <p class="text-sm text-slate-400 mb-3">Innovation &amp; Entrepreneurship Development Centre, under Kerala Startup Mission &middot; 2026 – Present</p>
                     <p class="text-slate-200 leading-relaxed">I helped set up the centre and its council, designed its logo and visual identity, and established its social media presence. I also design campaigns and posters, and work across departments on events that support student innovation.</p>
                     <div class="flex flex-wrap gap-2 mt-4">
@@ -400,7 +405,7 @@
                 <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #c084fc">
                     <img src="assets/icons/paradeigma-logo.webp" alt="Paradeigma logo" width="240" height="240" loading="lazy" class="role-logo">
                     <span class="role-badge">Science media venture</span>
-                    <h3 class="text-xl font-bold text-white mt-3 mb-1">Paradeigma</h3>
+                    <h3 id="role-paradeigma" class="text-xl font-bold text-white mt-3 mb-1 scroll-mt-36">Paradeigma</h3>
                     <p class="text-sm text-slate-400 mb-3">In development</p>
                     <p class="text-slate-200 leading-relaxed">A science media hub I'm building to connect researchers, startups and the public through explainers, conversations and films.</p>
                     <a href="https://paradeigma.in" target="_blank" rel="noopener" class="inline-block mt-3 text-sky-400 hover:text-sky-300 font-medium">Visit paradeigma.in</a>
@@ -447,7 +452,7 @@
         </section>
         
         <!-- Quotes -->
-        <section id="quotes" class="my-16 md:my-24 max-w-3xl mx-auto scroll-mt-24">
+        <section id="quotes" data-search="quotes Raj Shamani" class="my-16 md:my-24 max-w-3xl mx-auto scroll-mt-24">
             <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-12">Lines I Write &amp; Live By</h2>
             <div class="quote-box reveal glass-card rounded-2xl p-8 md:p-12 text-center relative">
                 <div class="quote-mark" aria-hidden="true">&ldquo;</div>
@@ -461,7 +466,7 @@
         </section>
 
         <!-- Creative Milestones -->
-        <section class="my-16 md:my-24">
+        <section id="journey" class="my-16 md:my-24 scroll-mt-24">
             <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-12">The Journey So Far</h2>
         <div class="relative max-w-5xl mx-auto">
             <div class="timeline-item">
@@ -470,7 +475,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                 </div>
                 <div class="glass-card rounded-xl p-6">
-                    <h2 class="text-2xl font-bold text-white mb-3">Video Editing Journey</h2>
+                    <h2 id="journey-video" class="text-2xl font-bold text-white mb-3 scroll-mt-36">Video Editing Journey</h2>
                     <p class="text-slate-300 mb-4">
                         From educational content to creative storytelling, I've explored various aspects of video production. Each project is an opportunity to blend technical precision with artistic expression, and content I've produced and coordinated has reached 395,000+ lifetime YouTube views and 9,800+ hours of watch time.
                     </p>
@@ -484,7 +489,7 @@
                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3h2m-4 17V5m-4 7h2" /></svg>
                 </div>
                 <div class="glass-card rounded-xl p-6">
-                    <h2 class="text-2xl font-bold text-white mb-3">The Science Scoop</h2>
+                    <h2 id="journey-science-scoop" class="text-2xl font-bold text-white mb-3 scroll-mt-36">The Science Scoop</h2>
                     <p class="text-slate-300 mb-4">
                         A podcast channel that makes research easier to understand, through conversations with scientists about their work, what it takes to do science, and what AI means for their field.
                     </p>
@@ -498,7 +503,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" /></svg>
                 </div>
                 <div class="glass-card rounded-xl p-6">
-                    <h2 class="text-2xl font-bold text-white mb-3">Data Visualization</h2>
+                    <h2 id="journey-data" class="text-2xl font-bold text-white mb-3 scroll-mt-36">Data Visualization</h2>
                     <p class="text-slate-300 mb-4">
                         Transforming complex chemical data into intuitive visual representations. My work in making the invisible visible through creative visualization was featured in our department's newsletter.
                     </p>
