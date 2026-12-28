@@ -19,7 +19,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <script>document.documentElement.classList.add('js');</script>
     <script src="matrix-transition.js"></script>
-    <script src="assets/tailwind-3.4.17.js"></script>
     <script defer src="assets/three-r128.min.js"></script>
     <script defer src="molecule.js"></script>
     <script defer src="search.js"></script>
@@ -727,6 +726,7 @@
         .footer-icons { display: flex; gap: 1.25rem; }
         @media (min-width: 1100px) { .footer-row { flex-direction: row; justify-content: space-between; } .footer-tabs { order: 0; } }
     </style>
+    <link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body>
 
@@ -1454,7 +1454,8 @@
     </dialog>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        // Runs straight away; only the moving background further down waits for Three.js
+        (function() {
             // --- DOM Element Setup ---
             const menuBtn = document.getElementById('menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -1466,10 +1467,18 @@
 
             // --- Three.js Setup ---
             let scene, camera, renderer, hexGrid, hexPoints;
-            const mouse = new THREE.Vector2();
-            const raycaster = new THREE.Raycaster();
+            const mouse = { x: 0, y: 0 };
+            let raycaster, plane, mouseWorldPos, baseColor, highlightColor, secondaryColor, currentColor, mixedColor;
 
             function initThree() {
+                raycaster = new THREE.Raycaster();
+                plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+                mouseWorldPos = new THREE.Vector3();
+                baseColor = new THREE.Color(0x1e293b);
+                highlightColor = new THREE.Color(0x38bdf8);
+                secondaryColor = new THREE.Color(0x818cf8);
+                currentColor = new THREE.Color();
+                mixedColor = new THREE.Color();
                 scene = new THREE.Scene();
                 camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
                 camera.position.set(0, 150, 300);
@@ -1583,9 +1592,6 @@
                 }
             }
             
-            const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), mouseWorldPos = new THREE.Vector3();
-            const baseColor = new THREE.Color(0x1e293b), highlightColor = new THREE.Color(0x38bdf8), secondaryColor = new THREE.Color(0x818cf8);
-            const currentColor = new THREE.Color(), mixedColor = new THREE.Color();
             let frame = 0;
             function animate() {
                 requestAnimationFrame(animate);
@@ -1906,8 +1912,11 @@
             });
 
             // --- Main Execution ---
-            initThree();
-            animate();
+            document.addEventListener('DOMContentLoaded', () => { // Three.js has loaded by now
+                initThree();
+                handleScroll();
+                animate();
+            });
 
             const projectBtn = document.getElementById('project-btn');
             if (projectBtn) {
@@ -1945,7 +1954,7 @@
                     startMatrixTransition(cyberGlitchBtn.getAttribute('href'));
                 });
             }
-        });
+        })();
     </script>
 </body>
 </html>
