@@ -468,6 +468,22 @@
         .tilt-card.tilting { transition: box-shadow 0.4s ease; }
         .tilt-card:hover { box-shadow: 0 24px 48px -12px rgba(56, 189, 248, 0.25); }
 
+        /* ===== Project Cards ===== */
+        .project-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 1rem; background: #172033; border: 1px solid #334155; }
+        .project-card:hover, .project-card:focus-within { border-color: var(--accent); box-shadow: 0 24px 48px -18px var(--accent); }
+        .project-pic { aspect-ratio: 16 / 9; overflow: hidden; background: #0b1530; }
+        .project-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .project-card:hover .project-pic img { transform: scale(1.06); }
+        .project-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+        .project-meta { margin-bottom: 0.5rem; font-size: 1rem; color: #cbd5e1; }
+        .project-meta strong { font-weight: 600; color: var(--accent); }
+        .project-open { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: auto; align-self: flex-start; font-weight: 600; color: var(--accent); }
+        .project-open::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; } /* the whole card is clickable */
+        .project-open:focus-visible { outline: none; }
+        .project-open:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -3px; }
+        .project-arrow { width: 1.25rem; height: 1.25rem; transition: transform 0.3s ease; }
+        .project-card:hover .project-arrow { transform: translateX(6px); }
+
         /* ===== Button Shine Sweep ===== */
         .btn-shine {
             position: relative;
@@ -681,7 +697,8 @@
             .type-cursor { opacity: 0; }
             .project-dialog[open] { animation: none; }
             .section-heading::after { transition-duration: 0s; }
-            .tilt-card { transition: none; }
+            .tilt-card, .project-pic img, .project-arrow { transition: none; }
+            .project-card:hover .project-pic img, .project-card:hover .project-arrow { transform: none; }
         }
 
     </style>
@@ -1236,82 +1253,43 @@
             <!-- Projects Section -->
             <section id="projects" class="py-24">
                 <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Featured Projects</h2>
-                <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8" data-stagger>
-                    <!-- Project Card: p28-HDM2 metadynamics -->
-                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
-                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-emerald-900/60 flex items-center justify-center">
-                            <svg class="w-24 h-24 text-emerald-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2 7c2.5 0 3 9 5.5 9S10 5 12.500 5 15 18 17.500 18 19.500 11 22 11"/><circle cx="7.500" cy="16" r="1.300" stroke-width="1"/><circle cx="17.500" cy="18" r="1.300" stroke-width="1"/></svg>
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8" data-stagger>
+                    <article class="project-card tilt-card reveal" style="--accent: #34d399">
+                        <div class="project-pic"><img src="assets/project-p28.webp" alt="Illustration of a short peptide helix resting in the groove of a protein" width="1200" height="675" loading="lazy"></div>
+                        <div class="project-body">
+                            <p class="project-meta"><strong>IIT Tirupati</strong> &middot; Dr. Rajib Biswas</p>
+                            <h3 class="text-2xl font-bold text-white mb-2">Metadynamics of a Peptide–Protein Complex</h3>
+                            <p class="text-slate-300 mb-5">Simulating how p28, a peptide from a bacterial protein, binds HDM2, the protein that switches off the tumor suppressor p53.</p>
+                            <button type="button" data-dialog="project-p28" aria-haspopup="dialog" class="project-open" aria-label="View details: Metadynamics of a Peptide–Protein Complex">View details <svg class="project-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                         </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Metadynamics of a Peptide–Protein Complex</h3>
-                            <p class="text-slate-300 mb-4">Simulating how p28, a peptide derived from the bacterial protein azurin, binds HDM2, the protein that switches off the tumor suppressor p53. With Dr. Rajib Biswas, IIT Tirupati.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">GROMACS</span>
-                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">PLUMED</span>
-                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">Metadynamics</span>
-                                <span class="bg-emerald-900 text-emerald-100 text-sm font-medium px-2.5 py-0.5 rounded">MDTraj</span>
-                            </div>
-                            <div class="flex space-x-4 mt-4">
-                                <button type="button" data-dialog="project-p28" aria-haspopup="dialog" class="text-emerald-400 hover:text-emerald-300 font-medium">View Details</button>
-                            </div>
+                    </article>
+                    <article class="project-card tilt-card reveal" style="--accent: #38bdf8">
+                        <div class="project-pic"><img src="assets/project-radical.webp" alt="Illustration of an organic radical molecule with its unpaired electron glowing at the centre" width="1200" height="675" loading="lazy"></div>
+                        <div class="project-body">
+                            <p class="project-meta"><strong>IISER Thiruvananthapuram</strong> &middot; Dr. Jerry Alfred Fereiro</p>
+                            <h3 class="text-2xl font-bold text-white mb-2">Organic Radical Synthesis &amp; Characterization</h3>
+                            <p class="text-slate-300 mb-5">Making organic radical molecules for electronic devices, and measuring how charge moves through them.</p>
+                            <button type="button" data-dialog="project-synthesis" aria-haspopup="dialog" class="project-open" aria-label="View details: Organic Radical Synthesis &amp; Characterization">View details <svg class="project-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                         </div>
-                    </div>
-                    <!-- Project Card 1: Organic Radical Synthesis -->
-                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
-                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-sky-900/60 flex items-center justify-center">
-                            <svg class="w-24 h-24 text-sky-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </article>
+                    <article class="project-card tilt-card reveal" style="--accent: #a5b4fc">
+                        <div class="project-pic"><img src="assets/project-dft.webp" alt="Illustration of a flat molecule with purple and blue orbital lobes above and below it" width="1200" height="675" loading="lazy"></div>
+                        <div class="project-body">
+                            <p class="project-meta"><strong>IISER Thiruvananthapuram</strong> &middot; Dr. Jerry Alfred Fereiro</p>
+                            <h3 class="text-2xl font-bold text-white mb-2">Molecular Electronics DFT Study</h3>
+                            <p class="text-slate-300 mb-5">Calculating the electronic structure of organic radicals to see how functional groups affect conductance.</p>
+                            <button type="button" data-dialog="project-dft" aria-haspopup="dialog" class="project-open" aria-label="View details: Molecular Electronics DFT Study">View details <svg class="project-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                         </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Organic Radical Synthesis & Characterization</h3>
-                            <p class="text-slate-300 mb-4">Designed and synthesized organic radical molecules for molecular electronic devices. Characterized molecular junctions via probe station I–V curves, temperature-dependent transport studies, NMR spectroscopy, and AFM analysis. With Dr. Jerry Alfred Fereiro, IISER Thiruvananthapuram.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Organic Synthesis</span>
-                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">NMR Spectroscopy</span>
-                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">AFM</span>
-                                <span class="bg-sky-900 text-sky-100 text-sm font-medium px-2.5 py-0.5 rounded">Probe Station</span>
-                            </div>
-                            <div class="flex space-x-4 mt-4">
-                                <button type="button" data-dialog="project-synthesis" aria-haspopup="dialog" class="text-sky-400 hover:text-sky-300 font-medium">View Details</button>
-                            </div>
+                    </article>
+                    <article class="project-card tilt-card reveal" style="--accent: #f472b6">
+                        <div class="project-pic"><img src="assets/project-scicomm.webp" alt="Illustration of a studio microphone in front of a glowing sound wave" width="1200" height="675" loading="lazy"></div>
+                        <div class="project-body">
+                            <p class="project-meta"><strong>IISER Thiruvananthapuram</strong> &middot; 2025 – Present</p>
+                            <h3 class="text-2xl font-bold text-white mb-2">Science Communication &amp; Content Creation</h3>
+                            <p class="text-slate-300 mb-5">Founder of the Content Creation Club (C³): faculty podcasts, documentaries, lab tours, and a reels competition with 290+ students.</p>
+                            <a href="creative.html" class="project-open">View creative work <svg class="project-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                         </div>
-                    </div>
-                    <!-- Project Card 2: DFT Study -->
-                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
-                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-indigo-900/60 flex items-center justify-center">
-                            <svg class="w-24 h-24 text-indigo-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Molecular Electronics DFT Study</h3>
-                            <p class="text-slate-300 mb-4">Conducted DFT calculations using ORCA on an HPC cluster to analyze the electronic structure of organic radicals. Studied the impact of functional groups on conductance properties using Avogadro for molecular modeling.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">Python</span>
-                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">ORCA</span>
-                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">Avogadro</span>
-                                <span class="bg-indigo-900 text-indigo-100 text-sm font-medium px-2.5 py-0.5 rounded">DFT</span>
-                            </div>
-                            <div class="flex space-x-4 mt-4">
-                                <button type="button" data-dialog="project-dft" aria-haspopup="dialog" class="text-indigo-400 hover:text-indigo-300 font-medium">View Details</button>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project Card 3: Content Creation -->
-                    <div class="tilt-card reveal bg-[#172033]/95 rounded-lg overflow-hidden shadow-lg">
-                        <div class="w-full h-56 bg-gradient-to-br from-slate-800 to-pink-900/60 flex items-center justify-center">
-                            <svg class="w-24 h-24 text-pink-400 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Science Communication & Content Creation</h3>
-                            <p class="text-slate-300 mb-4">Founded the Content Creation Club (C³) at IISER TVM, producing faculty podcasts, documentaries and lab tours. Launched Research Reels 1.0, where 290+ students turn faculty research into short videos.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-pink-900 text-pink-100 text-sm font-medium px-2.5 py-0.5 rounded">Adobe Premiere Pro</span>
-                                <span class="bg-pink-900 text-pink-100 text-sm font-medium px-2.5 py-0.5 rounded">After Effects</span>
-                                <span class="bg-pink-900 text-pink-100 text-sm font-medium px-2.5 py-0.5 rounded">Science Communication</span>
-                            </div>
-                            <div class="flex space-x-4 mt-4">
-                                <a href="creative.html" class="text-pink-400 hover:text-pink-300 font-medium">View Creative Work</a>
-                            </div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </section>
 
@@ -1356,6 +1334,10 @@
             </div>
             <p class="text-emerald-400 font-medium">Department of Chemistry, IIT Tirupati</p>
             <p class="text-slate-400 text-sm mt-1 mb-6">Mentor: Dr. Rajib Biswas &middot; May 2026 – Present</p>
+            <figure class="mb-6">
+                <img src="assets/project-p28.webp" alt="" width="1200" height="675" loading="lazy" class="w-full h-auto rounded-lg">
+                <figcaption class="mt-2 text-sm text-slate-400">Illustration: a peptide resting in the groove of a protein. It isn&#39;t drawn from my simulation data.</figcaption>
+            </figure>
             <p class="text-slate-300 mb-4">How does p28, a small peptide derived from the bacterial protein azurin, bind to HDM2?</p>
             <ul class="space-y-3 text-slate-300">
                             <li class="flex items-start gap-3">
@@ -1398,6 +1380,10 @@
             </div>
             <p class="text-sky-400 font-medium">IISER Thiruvananthapuram</p>
             <p class="text-slate-400 text-sm mt-1 mb-6">Mentor: Dr. Jerry Alfred Fereiro &middot; May 2025 – Present</p>
+            <figure class="mb-6">
+                <img src="assets/project-radical.webp" alt="" width="1200" height="675" loading="lazy" class="w-full h-auto rounded-lg">
+                <figcaption class="mt-2 text-sm text-slate-400">Illustration: triphenylmethyl, the first organic radical ever discovered (1900), with its unpaired electron glowing.</figcaption>
+            </figure>
             <p class="text-slate-300 mb-4">Making organic radical molecules for molecular electronic devices, and measuring how charge moves through them.</p>
             <ul class="space-y-3 text-slate-300">
                 <li class="flex items-start gap-3">
@@ -1436,6 +1422,10 @@
             </div>
             <p class="text-indigo-400 font-medium">IISER Thiruvananthapuram</p>
             <p class="text-slate-400 text-sm mt-1 mb-6">Mentor: Dr. Jerry Alfred Fereiro &middot; May 2025 – Present</p>
+            <figure class="mb-6">
+                <img src="assets/project-dft.webp" alt="" width="1200" height="675" loading="lazy" class="w-full h-auto rounded-lg">
+                <figcaption class="mt-2 text-sm text-slate-400">Illustration: the orbital that holds the unpaired electron in phenalenyl, a well-known organic radical.</figcaption>
+            </figure>
             <p class="text-slate-300 mb-4">The computational side of the same research: modeling organic radicals to understand their electronic structure.</p>
             <ul class="space-y-3 text-slate-300">
                 <li class="flex items-start gap-3">
