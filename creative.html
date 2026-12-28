@@ -319,6 +319,16 @@
             .section-heading::after { transition-duration: 0s; }
             .tool-icon, .tool-icon::after, .video-tile, .video-thumb img { transition: none !important; }
         }
+
+        /* ===== Tabs at the bottom of every page ===== */
+        .site-footer { border-top: 1px solid #1e293b; color: #cbd5e1; }
+        .footer-row { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem; }
+        .footer-tabs { order: -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; }
+        .footer-tab { padding: 0.6rem 0.15rem; border-bottom: 2px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
+        .footer-tab:hover, .footer-tab:focus-visible { color: #38bdf8; }
+        .footer-tab[aria-current] { color: #38bdf8; border-color: #38bdf8; }
+        .footer-icons { display: flex; gap: 1.25rem; }
+        @media (min-width: 1100px) { .footer-row { flex-direction: row; justify-content: space-between; } .footer-tabs { order: 0; } }
     </style>
 </head>
 <body class="p-4 md:p-8">
@@ -329,7 +339,7 @@
             <div class="container mx-auto px-6 py-4 flex justify-between items-center">
                 <a href="index.html" class="matrix-link text-xl font-bold text-white hover:text-sky-400 transition-colors">← Back to Main</a>
                 <div class="hidden md:flex space-x-6 items-center">
-                    <a href="#roles" class="text-slate-300 hover:text-sky-400 transition-colors">Roles</a>
+                    <a href="#roles" class="text-slate-300 hover:text-sky-400 transition-colors">Leadership</a>
                     <a href="#films" class="text-slate-300 hover:text-sky-400 transition-colors">Films</a>
                     <a href="#quotes" class="text-slate-300 hover:text-sky-400 transition-colors">Quotes</a>
                     <a href="#toolkit" class="text-slate-300 hover:text-sky-400 transition-colors">Toolkit</a>
@@ -347,47 +357,61 @@
 
         <!-- Creative Roles -->
         <section id="roles" class="my-16 md:my-24 max-w-6xl mx-auto scroll-mt-24">
-            <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-4">Creative Leadership</h2>
-            <p class="reveal text-center text-slate-300 mb-12">The hats I wear across campus &mdash; communities, brands and campaigns</p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger>
-                <div class="role-card reveal glass-card rounded-xl p-6" style="--accent: #f472b6">
+            <h2 class="section-heading reveal text-3xl font-bold text-center text-white mb-4">Leadership &amp; Campus Experience</h2>
+            <p class="reveal text-center text-slate-300 mb-12">The teams I started, lead and create for</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-stagger>
+                <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #f472b6">
                     <img src="assets/icons/c3-logo.webp" alt="Content Creation Club logo" width="240" height="240" loading="lazy" class="role-logo">
-                    <span class="role-badge">Founder</span>
-                    <h3 class="text-xl font-bold text-white mt-3 mb-1">Content Creation Club</h3>
-                    <p class="text-sm text-slate-400 mb-3">IISER Thiruvananthapuram</p>
-                    <p class="text-slate-200 leading-relaxed">Founded and lead a student community producing podcasts, campus documentaries, lab tours and research outreach &mdash; building a culture of science communication on campus.</p>
+                    <span class="role-badge">Founder &amp; Head</span>
+                    <h3 class="text-xl font-bold text-white mt-3 mb-1">Content Creation Club (C³)</h3>
+                    <p class="text-sm text-slate-400 mb-3">IISER Thiruvananthapuram &middot; 2025 – Present</p>
+                    <p class="text-slate-200 leading-relaxed">I founded and lead a student science-communication team of 50+ members across six creative departments, producing faculty podcasts, documentaries and lab tours. Content I've produced and coordinated has reached 395,000+ lifetime YouTube views and 9,800+ hours of watch time. I also launched Research Reels 1.0, a campus-wide competition in which 290+ students turn faculty research into short videos.</p>
                     <div class="flex flex-wrap gap-2 mt-4">
                         <span class="role-chip">Podcasts</span>
                         <span class="role-chip">Documentaries</span>
                         <span class="role-chip">SciComm</span>
                     </div>
                 </div>
-                <div class="role-card reveal glass-card rounded-xl p-6" style="--accent: #38bdf8">
+                <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #38bdf8">
                     <img src="assets/icons/igem-sanjeevani-logo.webp" alt="iGEM Team Sanjeevani logo" width="240" height="240" loading="lazy" class="role-logo">
-                    <span class="role-badge">Content Head &amp; Outreach</span>
+                    <span class="role-badge">Content Head &amp; Outreach Member</span>
                     <h3 class="text-xl font-bold text-white mt-3 mb-1">iGEM IISER TVM</h3>
-                    <p class="text-sm text-slate-400 mb-2">Synthetic Biology Team</p>
-                    <p class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-300/60 bg-slate-300/10 px-3 py-0.5 text-sm font-semibold text-slate-100"><svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2l4 7M18 2l-4 7"/><circle cx="12" cy="15.5" r="6" fill="#cbd5e1" stroke="#f1f5f9" stroke-width="1.5"/></svg>Silver Medal, 2026</p>
-                    <p class="text-slate-200 leading-relaxed">Leading science communication for Team Sanjeevani, which engineers a moss to clean up heavy metals. I scripted and produced the Ground Zero video series and work on social media and outreach.</p>
+                    <p class="text-sm text-slate-400 mb-3">Team Sanjeevani, synthetic biology &middot; 2026</p>
+                    <p class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-300/60 bg-slate-300/10 px-3 py-0.5 text-sm font-semibold text-slate-100"><svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2l4 7M18 2l-4 7"/><circle cx="12" cy="15.5" r="6" fill="#cbd5e1" stroke="#f1f5f9" stroke-width="1.5"/></svg>Silver Medal, iGEM 2026</p>
+                    <p class="text-slate-200 leading-relaxed">Sanjeevani engineers the moss <em>Physcomitrium patens</em> to take up heavy metals from mining-contaminated land. I lead the team's science communication, scripted and produced the Ground Zero video series on heavy-metal pollution, and work on outreach, social media and Human Practices.</p>
                     <div class="flex flex-wrap gap-2 mt-4">
                         <span class="role-chip">Outreach</span>
                         <span class="role-chip">Campaigns</span>
                         <span class="role-chip">SynBio</span>
                     </div>
                 </div>
-                <div class="role-card reveal glass-card rounded-xl p-6" style="--accent: #818cf8">
+                <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #818cf8">
                     <img src="assets/icons/iedc-logo.webp" alt="IEDC IISER TVM logo" width="240" height="240" loading="lazy" class="role-logo">
-                    <span class="role-badge">Branding &amp; Marketing Lead</span>
+                    <span class="role-badge">Founding Member; Branding &amp; Marketing Lead</span>
                     <h3 class="text-xl font-bold text-white mt-3 mb-1">IEDC IISER TVM</h3>
-                    <p class="text-sm text-slate-400 mb-3">Innovation &amp; Entrepreneurship Development Centre</p>
-                    <p class="text-slate-200 leading-relaxed">Leading brand identity and marketing for the campus entrepreneurship cell &mdash; designing campaigns, posters and promotions for events and startup initiatives.</p>
+                    <p class="text-sm text-slate-400 mb-3">Innovation &amp; Entrepreneurship Development Centre, under Kerala Startup Mission &middot; 2026 – Present</p>
+                    <p class="text-slate-200 leading-relaxed">I helped set up the centre and its council, designed its logo and visual identity, and established its social media presence. I also design campaigns and posters, and work across departments on events that support student innovation.</p>
                     <div class="flex flex-wrap gap-2 mt-4">
                         <span class="role-chip">Branding</span>
                         <span class="role-chip">Marketing</span>
                         <span class="role-chip">Design</span>
                     </div>
                 </div>
+                <div class="role-card reveal glass-card rounded-xl p-6 md:p-8" style="--accent: #c084fc">
+                    <img src="assets/icons/paradeigma-logo.webp" alt="Paradeigma logo" width="240" height="240" loading="lazy" class="role-logo">
+                    <span class="role-badge">Science media venture</span>
+                    <h3 class="text-xl font-bold text-white mt-3 mb-1">Paradeigma</h3>
+                    <p class="text-sm text-slate-400 mb-3">In development</p>
+                    <p class="text-slate-200 leading-relaxed">A science media hub I'm building to connect researchers, startups and the public through explainers, conversations and films.</p>
+                    <a href="https://paradeigma.in" target="_blank" rel="noopener" class="inline-block mt-3 text-sky-400 hover:text-sky-300 font-medium">Visit paradeigma.in</a>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="role-chip">Explainers</span>
+                        <span class="role-chip">Conversations</span>
+                        <span class="role-chip">Films</span>
+                    </div>
+                </div>
             </div>
+            <p class="reveal text-center text-slate-300 mt-8">Also volunteered on stage at Chemistry is Fun, a live experiment session by Prof. Uday Maitra and Prof. Samita Maitra (2025).</p>
         </section>
 
         <!-- Short Films & Video Work -->
@@ -523,6 +547,31 @@
                 &larr; Return to Main Page
             </a>
         </div>
+
+        <footer class="site-footer">
+            <div class="footer-row">
+                <p>&copy; 2026 Harshal Chavan</p>
+                <nav aria-label="Bottom menu" class="footer-tabs">
+                    <a href="index.html" class="matrix-link footer-tab">Home</a>
+                    <a href="index.html#research" class="footer-tab">Research</a>
+                    <a href="index.html#projects" class="footer-tab">Projects</a>
+                    <a href="index.html#education" class="footer-tab">Education</a>
+                    <a href="index.html#skills" class="footer-tab">Skills</a>
+                    <a href="achievements.html" class="footer-tab">Achievements</a>
+                    <a href="creative.html" class="footer-tab" aria-current="page">Creative</a>
+                    <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" rel="noopener" class="footer-tab">CV</a>
+                    <a href="index.html#contact" class="footer-tab">Contact</a>
+                </nav>
+                <div class="footer-icons">
+                    <a href="https://github.com/Harshalislive" target="_blank" rel="noopener" aria-label="GitHub" class="hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.745 0 .267.18.577.688.482A10.001 10.001 0 0022 12c0-5.523-5.523-10-10-10z" clip-rule="evenodd" /></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/harshal-chavan-398545321" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </footer>
     </div>
 
     <script>

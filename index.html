@@ -702,6 +702,23 @@
             .project-card:hover .project-pic img, .project-card:hover .project-arrow { transform: none; }
         }
 
+
+        /* ===== Email with copy button ===== */
+        .email-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.75rem; margin-top: 1.75rem; color: #cbd5e1; }
+        #copy-email { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.75rem; border: 1px solid #475569; border-radius: 0.5rem; color: #7dd3fc; transition: border-color 0.2s ease, color 0.2s ease; }
+        #copy-email:hover { border-color: #38bdf8; color: #e0f2fe; }
+        #copy-email.done { border-color: #34d399; color: #6ee7b7; }
+        #copy-email svg { width: 1.1rem; height: 1.1rem; }
+
+        /* ===== Tabs at the bottom of every page ===== */
+        .site-footer { border-top: 1px solid #1e293b; color: #cbd5e1; }
+        .footer-row { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem; }
+        .footer-tabs { order: -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; }
+        .footer-tab { padding: 0.6rem 0.15rem; border-bottom: 2px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
+        .footer-tab:hover, .footer-tab:focus-visible { color: #38bdf8; }
+        .footer-tab[aria-current] { color: #38bdf8; border-color: #38bdf8; }
+        .footer-icons { display: flex; gap: 1.25rem; }
+        @media (min-width: 1100px) { .footer-row { flex-direction: row; justify-content: space-between; } .footer-tabs { order: 0; } }
     </style>
 </head>
 <body>
@@ -720,7 +737,6 @@
                     <a href="#projects" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Projects</a>
                     <a href="#education" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Education</a>
                     <a href="#skills" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Skills</a>
-                    <a href="#experience" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Experience</a>
                     <a href="achievements.html" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Achievements</a>
                     <a href="creative.html" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">Creative</a>
                     <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" class="nav-link text-slate-300 hover:text-sky-400 transition-colors">CV</a>
@@ -738,7 +754,6 @@
                 <a href="#projects" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Projects</a>
                 <a href="#education" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Education</a>
                 <a href="#skills" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Skills</a>
-                <a href="#experience" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Experience</a>
                 <a href="achievements.html" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Achievements</a>
                 <a href="creative.html" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">Creative</a>
                 <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" class="block py-2 px-6 text-slate-300 hover:bg-slate-800">CV</a>
@@ -860,7 +875,7 @@
                             </li>
                         </ul>
                         <p class="text-center mb-12">
-                            <a href="achievements.html" class="text-sky-400 hover:text-sky-300 font-medium">See my achievements &rarr;</a>
+                            <a href="achievements.html" class="text-sky-400 hover:text-sky-300 font-medium">Silver medal at iGEM 2026, and more achievements &rarr;</a>
                         </p>
                         <div class="text-center">
                             <a href="creative.html" id="cyber-glitch-btn" class="creative-link relative inline-block group" aria-label="Enter my creative space — content creation beyond academics">
@@ -1206,55 +1221,6 @@
                 </div>
             </section>
 
-            <!-- Leadership Experience Section -->
-            <section id="experience" class="py-24">
-                <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-12">Leadership &amp; Campus Experience</h2>
-                <div class="reveal max-w-4xl mx-auto bg-[#172033]/95 rounded-lg divide-y divide-slate-700/60" style="--reveal-delay: 0.15s">
-                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
-                        <img src="assets/icons/c3-logo.webp" alt="Content Creation Club logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Content Creation Club (C³)</h3>
-                            <p class="text-pink-400 font-medium">Founder &amp; Head</p>
-                            <p class="text-slate-400 text-sm mt-1 mb-3">IISER Thiruvananthapuram &middot; 2025 – Present</p>
-                            <p class="text-slate-300">I founded and lead a student science-communication team of 50+ members across six creative departments, producing faculty podcasts, documentaries and lab tours. Content I've produced and coordinated has reached 395,000+ lifetime YouTube views and 9,800+ hours of watch time. I also launched Research Reels 1.0, a campus-wide competition in which 290+ students turn faculty research into short videos.</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
-                        <img src="assets/icons/igem-sanjeevani-logo.webp" alt="iGEM Team Sanjeevani logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">iGEM IISER TVM</h3>
-                            <p class="text-emerald-400 font-medium">Content Head &amp; Outreach Member</p>
-                            <p class="text-slate-400 text-sm mt-1">Team Sanjeevani, synthetic biology &middot; 2026</p>
-                            <p class="mt-2 mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-300/60 bg-slate-300/10 px-3 py-0.5 text-sm font-semibold text-slate-100"><svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2l4 7M18 2l-4 7"/><circle cx="12" cy="15.5" r="6" fill="#cbd5e1" stroke="#f1f5f9" stroke-width="1.5"/></svg>Silver Medal, iGEM 2026</p>
-                            <p class="text-slate-300">Sanjeevani engineers the moss <em>Physcomitrium patens</em> to take up heavy metals from mining-contaminated land. I lead the team's science communication, scripted and produced the Ground Zero video series on heavy-metal pollution, and work on outreach and Human Practices.</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
-                        <img src="assets/icons/iedc-logo.webp" alt="IEDC IISER TVM logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">IEDC IISER TVM</h3>
-                            <p class="text-indigo-400 font-medium">Founding Member; Branding &amp; Marketing Lead</p>
-                            <p class="text-slate-400 text-sm mt-1 mb-3">Innovation &amp; Entrepreneurship Development Centre, under Kerala Startup Mission &middot; 2026 – Present</p>
-                            <p class="text-slate-300">I helped set up the centre and its council, designed its logo and visual identity, and established its social media presence. I work across departments on events that support student innovation.</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-5 p-6 md:p-8">
-                        <img src="assets/icons/paradeigma-logo.webp" alt="Paradeigma logo" width="240" height="240" loading="lazy" class="w-20 h-20 flex-shrink-0 rounded-full ring-1 ring-white/20">
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Paradeigma</h3>
-                            <p class="text-sky-400 font-medium">Science media venture</p>
-                            <p class="text-slate-400 text-sm mt-1 mb-3">In development</p>
-                            <p class="text-slate-300">A science media hub I'm building to connect researchers, startups and the public through explainers, conversations and films.</p>
-                            <a href="https://paradeigma.in" target="_blank" rel="noopener" class="inline-block mt-3 text-sky-400 hover:text-sky-300 font-medium">Visit paradeigma.in</a>
-                        </div>
-                    </div>
-                </div>
-                <p class="reveal max-w-4xl mx-auto text-center text-slate-300 mt-8">Also volunteered on stage at <span class="text-slate-300">Chemistry is Fun</span>, a live experiment session by Prof. Uday Maitra and Prof. Samita Maitra (2025).</p>
-                <p class="reveal text-center mt-8">
-                    <a href="creative.html" class="text-sky-400 hover:text-sky-300 font-medium">See my creative work &rarr;</a>
-                </p>
-            </section>
-
             <!-- Science Communication Section -->
             <section id="scicomm" class="py-24">
                 <h2 class="section-heading reveal text-3xl md:text-4xl font-bold text-center text-white mb-6">Science Communication</h2>
@@ -1288,6 +1254,9 @@
                 <p class="reveal text-center mt-8">
                     <a href="https://www.youtube.com/@TheScienceScoop-t8f" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 font-semibold">Watch The Science Scoop on YouTube &rarr;</a>
                 </p>
+                <p class="reveal text-center mt-4">
+                    <a href="creative.html#roles" class="text-sky-300 hover:text-sky-200 font-semibold">See my leadership and creative work &rarr;</a>
+                </p>
             </section>
 
             <!-- Contact Section -->
@@ -1300,14 +1269,30 @@
                     <a href="mailto:harshal24@iisertvm.ac.in" class="btn-shine pulse-ring inline-block bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-lg py-4 px-8 rounded-lg transition-transform duration-300 transform hover:scale-105">
                         Say Hello
                     </a>
+                    <p class="email-line">
+                        <span id="email-text">harshal24@iisertvm.ac.in</span>
+                        <button type="button" id="copy-email" aria-label="Copy email address"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span aria-live="polite">Copy</span></button>
+                    </p>
                 </div>
             </section>
         </main>
 
         <!-- Footer -->
-        <footer class="border-t border-slate-800">
-            <div class="container mx-auto px-6 py-8 text-center text-slate-300">
-                <div class="flex justify-center space-x-6 mb-4">
+        <footer class="site-footer">
+            <div class="footer-row">
+                <p>&copy; 2026 Harshal Chavan</p>
+                <nav aria-label="Bottom menu" class="footer-tabs">
+                    <a href="#hero" class="footer-tab" aria-current="page">Home</a>
+                    <a href="#research" class="footer-tab">Research</a>
+                    <a href="#projects" class="footer-tab">Projects</a>
+                    <a href="#education" class="footer-tab">Education</a>
+                    <a href="#skills" class="footer-tab">Skills</a>
+                    <a href="achievements.html" class="footer-tab">Achievements</a>
+                    <a href="creative.html" class="footer-tab">Creative</a>
+                    <a href="assets/Harshal-Chavan-CV.pdf" target="_blank" rel="noopener" class="footer-tab">CV</a>
+                    <a href="#contact" class="footer-tab">Contact</a>
+                </nav>
+                <div class="footer-icons">
                     <a href="https://github.com/Harshalislive" target="_blank" rel="noopener" aria-label="GitHub" class="hover:text-white transition-colors">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.745 0 .267.18.577.688.482A10.001 10.001 0 0022 12c0-5.523-5.523-10-10-10z" clip-rule="evenodd" /></svg>
                     </a>
@@ -1315,7 +1300,6 @@
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                     </a>
                 </div>
-                <p>&copy; 2026 Harshal Chavan. All Rights Reserved.</p>
             </div>
         </footer>
     </div>
@@ -1917,6 +1901,34 @@
             window.addEventListener('resize', handleResize);
             
             handleScroll(); // Initial call
+
+            // Arriving at a section from another page: line it up again once the page has settled,
+            // because fonts and pictures can still move things. Stops as soon as the visitor scrolls.
+            const arrival = document.getElementById(location.hash.slice(1));
+            if (arrival) {
+                let visitorMoved = false;
+                ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+                    window.addEventListener(type, () => { visitorMoved = true; }, { once: true, passive: true }));
+                const lineUp = () => {
+                    if (!visitorMoved && Math.abs(arrival.getBoundingClientRect().top) > 2) arrival.scrollIntoView();
+                };
+                window.addEventListener('load', () => [1200, 2200, 3500].forEach(ms => setTimeout(lineUp, ms)));
+            }
+
+            // Copy the email address; if the browser blocks copying, select it so it can be copied by hand
+            const copyBtn = document.getElementById('copy-email'), emailText = document.getElementById('email-text');
+            copyBtn.addEventListener('click', async () => {
+                const label = copyBtn.querySelector('span');
+                try {
+                    await navigator.clipboard.writeText(emailText.textContent);
+                    label.textContent = 'Copied';
+                    copyBtn.classList.add('done');
+                } catch {
+                    getSelection().selectAllChildren(emailText);
+                    label.textContent = 'Selected';
+                }
+                setTimeout(() => { label.textContent = 'Copy'; copyBtn.classList.remove('done'); }, 2000);
+            });
 
             // Matrix Rain Page Transition (shared logic in matrix-transition.js)
             const cyberGlitchBtn = document.getElementById('cyber-glitch-btn');
